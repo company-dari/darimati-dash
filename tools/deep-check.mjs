@@ -54,7 +54,8 @@ for (const [cc, lang, pre] of [['US', 'en-US', '/en'], ['KR', 'ko-KR', '']]) {
   await c.close(); await wait(2500);
 }
 // C~E. 언어별: 블랙 상세 니트 표기 · 상품 목록 원화 · 정책 문구
-const MESH = /mesh|メッシュ|メッシュ|\bnetz|maille|malla|\brete\b|gaas|malha|verkko|ตาข่าย|메쉬|메시/i;
+// maille(fr)·malha(pt)는 「니트 원단」이라 정상(11/30 확인) · fi verkko 는 verkkokauppa(온라인 상점) 오검출 → verkkokangas 만
+const MESH = /mesh|メッシュ|\bnetz|\bmalla\b|\brete\b|gaas|verkkokangas|ตาข่าย|메쉬|메시/i;
 const KNIT = /knit|ニット|strick|tricot|punto|maglia|brei|malha de tricô|neule|ถัก|니트/i;
 const BAD = /₩\s?8,000|8,000\s?원|KRW\s?8,000|kakao|カカオ|카카오|free (size )?exchange|無料.{0,6}交換|kostenlos.{0,20}umtausch|échange gratuit|cambio gratuito|gratis.{0,10}(ruil|omruil)|ilmainen.{0,10}vaihto/i;
 for (const [cc, lang, pre] of [['JP', 'ja-JP', '/ja'], ['US', 'en-US', '/en'], ['DE', 'de-DE', '/de'], ['FR', 'fr-FR', '/fr'], ['ES', 'es-ES', '/es'], ['IT', 'it-IT', '/it'], ['NL', 'nl-NL', '/nl'], ['PT', 'pt-PT', '/pt'], ['FI', 'fi-FI', '/fi'], ['TH', 'th-TH', '/th']]) {
