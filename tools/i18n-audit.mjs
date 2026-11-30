@@ -11,7 +11,7 @@ const L = [ // 나라, 브라우저 언어, 주소 앞
   ['JP', 'ja-JP', '/ja'], ['US', 'en-US', '/en'], ['DE', 'de-DE', '/de'], ['FR', 'fr-FR', '/fr'], ['ES', 'es-ES', '/es'],
   ['IT', 'it-IT', '/it'], ['NL', 'nl-NL', '/nl'], ['PT', 'pt-PT', '/pt'], ['FI', 'fi-FI', '/fi'], ['TH', 'th-TH', '/th'], ['KR', 'ko-KR', ''],
 ].filter(x => !ONLY.length || ONLY.includes(x[0]));
-const PAGES = [['home', '/'], ['beige', '/products/br-001-sand-beige'], ['grey', '/products/br-001-oyster-grey']];
+const PAGES = [['home', '/'], ['beige', '/products/br-001-sand-beige'], ['grey', '/products/br-001-oyster-grey'], ['cap', '/products/cap']];
 fs.mkdirSync('out', { recursive: true });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const rows = [];
