@@ -43,6 +43,7 @@ window.QR = {
     "f45-gwanghwamun-20": "https://www.darimati.us/pages/br001-f45-gwanghwamun-20?utm_source=f45&utm_medium=partner&utm_campaign=gwanghwamun20&utm_content=qr",
     "f45-guro-20": "https://www.darimati.us/pages/br001-f45-guro-20?utm_source=f45&utm_medium=partner&utm_campaign=guro20&utm_content=qr",
     "crossfit-hannam": "https://www.darimati.us/products/br-001-core-black-crossfit-hannam?utm_source=crossfit-hannam&utm_medium=partner&utm_campaign=crossfit-hannam&utm_content=qr",
-    "f45-beomgye-hybrid": "https://www.darimati.us/products/br-001-core-black-f45-beomgye-hybrid?utm_source=f45-beomgye&utm_medium=partner&utm_campaign=f45-beomgye-hybrid&utm_content=qr"
+    "f45-beomgye-hybrid": "https://www.darimati.us/products/br-001-core-black-f45-beomgye-hybrid?utm_source=f45-beomgye&utm_medium=partner&utm_campaign=f45-beomgye-hybrid&utm_content=qr",
+    "bigbro-sangdo": "https://www.darimati.us/products/br-001-core-black-bigbro-sangdo?utm_source=bigbro-sangdo&utm_medium=partner&utm_campaign=bigbro-sangdo&utm_content=qr"
   }
 };
