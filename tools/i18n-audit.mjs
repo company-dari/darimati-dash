@@ -36,7 +36,9 @@ for (const [cc, lang, pre] of L) {
         const chat = [...main.querySelectorAll('[data-dm-open-chat]')].filter(a => a.offsetParent).map(a => a.innerText.trim().slice(0, 40));
         const kakao = [...main.querySelectorAll('a[href*="kakao"]')].filter(a => a.offsetParent).map(a => a.innerText.trim().slice(0, 40));
         return { locale: window.Shopify?.locale, cur: window.Shopify?.currency?.active, market: document.documentElement.lang,
-                 lines: lines.length, hangul, enSent, prices, chat, kakao, fbq: typeof window.fbq,
+                 lines: lines.length, hangul, enSent, prices, chat, kakao, fbq: typeof window.fbq, jc: [...document.querySelectorAll('.dm-jc')].map(e => e.innerText.slice(0, 60)),
+                 atc: [...document.querySelectorAll('form[action*="/cart/add"] [type=submit]')].filter(e => e.offsetParent).length,
+                 rvq: [...main.querySelectorAll('[data-p8-rv]')].filter(e => e.offsetParent).map(e => e.innerText.slice(0, 50)),
                  ox: document.documentElement.scrollWidth > innerWidth + 1 };
       }));
       fs.writeFileSync(`out/${cc}-${name}.txt`, (await p.evaluate(() => (document.querySelector('main') || document.body).innerText)));
@@ -47,12 +49,19 @@ for (const [cc, lang, pre] of L) {
   }
   await ctx.close();
 }
+// 11/30 파트너 전용 상품(UNLISTED 로 바꿈) 링크가 그대로 열리나
+const pc = await b.newContext(); const pp = await pc.newPage();
+for (const h of ['br-001-victorynam', 'vt-001-victorynam', 'br-001-sprap', 'br-001-core-black-crossfit-hannam', 'br-001-core-black-bigbro-sangdo', 'br-001-core-black-f45-beomgye-hybrid', 'br-001-core-black-f45-godeok-hybrid']) {
+  if (!process.env.PARTNERS) break;
+  try { const r = await pp.goto(`${B}/products/${h}`, { timeout: 60000 }); console.log('PARTNER', h, r?.status(), await pp.title()); } catch (e) { console.log('PARTNER', h, 'ERR', String(e).slice(0, 80)); }
+  await wait(2500);
+}
 await b.close();
 fs.writeFileSync('out/result.json', JSON.stringify(rows, null, 1));
-let md = '## 언어별 손님 화면 (홈 v8 · 상세 v8 베이지·그레이)\n\n| 나라 | 화면 | 언어 | 한글 줄 | 영어 문장 | 가격 | 상담(채팅/카카오) | 픽셀 | 넘침 |\n|---|---|---|---|---|---|---|---|---|\n';
+let md = '## 언어별 손님 화면 (홈 v8 · 상세 v8 베이지·그레이)\n\n| 나라 | 화면 | 언어 | 한글 줄 | 영어 문장 | 가격 | 상담(채팅/카카오) | 픽셀 | 넘침 | 일본닫힘/담기 |\n|---|---|---|---|---|---|---|---|---|---|\n';
 for (const r of rows) {
   if (r.err) { md += `| ${r.cc} | ${r.page} | 오류 ${r.err} ||||||\n`; continue; }
-  md += `| ${r.cc} | ${r.page} | ${r.locale} | ${r.hangul.length}${r.hangul.length ? ' ' + r.hangul.slice(0, 2).join(' / ').slice(0, 60) : ''} | ${r.enSent.length} | ${r.prices.join(' ')} | ${r.chat.length}/${r.kakao.length} | ${r.fbq === 'function' ? '✅' : '❌'} | ${r.ox ? '❌' : '✅'} |\n`;
+  md += `| ${r.cc} | ${r.page} | ${r.locale} | ${r.hangul.length}${r.hangul.length ? ' ' + r.hangul.slice(0, 2).join(' / ').slice(0, 60) : ''} | ${r.enSent.length} | ${r.prices.join(' ')} | ${r.chat.length}/${r.kakao.length} | ${r.fbq === 'function' ? '✅' : '❌'} | ${r.ox ? '❌' : '✅'} | ${r.jc.length}/${r.atc} |\n`;
 }
 fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY || 'out/summary.md', md);
 console.log(md);

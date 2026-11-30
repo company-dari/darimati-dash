@@ -24,6 +24,7 @@ jobs:
         env:
           LANGS: ${{ inputs.langs }}
           PV: ${{ inputs.preview_theme_id }}
+          PARTNERS: '1'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
