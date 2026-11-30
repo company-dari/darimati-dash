@@ -38,7 +38,8 @@ for (const [cc0, lang, path] of C) {
     r.pdp = await p.evaluate(() => {
       const t = document.body.innerText;
       const price = (t.match(/(₩\s?[\d,]+|\$\s?[\d,.]+|€\s?[\d,.]+|£\s?[\d,.]+|¥\s?[\d,]+|[\d.,]+\s?€|S\$\s?[\d.,]+|A\$\s?[\d.,]+)/) || [''])[0];
-      return { locale: Shopify.locale, cur: Shopify.currency?.active, price, http: 200 };
+      const note = [...document.querySelectorAll('.dm-fx-note')].map(e => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] || ''; // 11/30 일本 「送料・関税別」 확인
+      return { locale: Shopify.locale, cur: Shopify.currency?.active, price, note, http: 200 };
     });
     await wait(2000);
     // ②-2 제품 보기(그 나라 언어 주소) — 기준 화면
