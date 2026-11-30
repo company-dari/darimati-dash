@@ -56,6 +56,7 @@ for (const [cc0, lang, path] of C) {
     await wait(2000);
     // ③ 블로그 글(그 나라 언어 주소) — 버튼·제품 카드·한국어 섞임·픽셀
     const resp = await p.goto(`${B}${path}${ART}?country=${cc}${PV}`, { waitUntil: 'networkidle', timeout: 60000 });
+    { const sh = p.locator('.dm-shop'); if (await sh.count()) { await sh.first().scrollIntoViewIfNeeded(); await wait(2500); } }   // 11/30 카드는 내려야 채워짐 → 읽기 전에 내림(11/27~ 매일 헛경보)
     r.art = await p.evaluate(() => {
       const body = document.querySelector('.dm-body')?.innerText || '';
       const q = s => [...document.querySelectorAll(s)];
