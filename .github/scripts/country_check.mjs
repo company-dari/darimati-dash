@@ -67,7 +67,7 @@ for (const [cc0, lang, path] of C) {
         cardTitle: q('.dm-shop__hd h2').map(e => e.innerText)[0] || '',
         cards: q('.dm-shop__card').length, cardPrice: q('.dm-shop__card .dm-sc__now').map(e => e.innerText)[0] || '',
         cardTags: q('.dm-shop__card .dm-sc__badge, .dm-shop__card .dm-sc__status').map(e => e.innerText).join(','), fbq: typeof fbq,
-        cardsBy: Object.fromEntries(q('.dm-shop__card a').map(a => [a.dataset.dmCard, { img: (a.querySelector('img')?.getAttribute('src') || '').split('/').pop().split('?')[0].replace(/(_\d+x\d*)?\.(webp|jpe?g|png)$/, ''), price: (a.querySelector('.dm-sc__now')?.innerText || '').trim(), st: (a.querySelector('.dm-sc__status')?.innerText || '').trim(), badge: (a.querySelector('.dm-sc__badge')?.innerText || '').trim() }])),
+        cardsBy: Object.fromEntries(q('.dm-shop__card a').filter(a => a.offsetParent && a.dataset.dmCard).map(a => [a.dataset.dmCard, { img: (a.querySelector('img')?.getAttribute('src') || '').split('/').pop().split('?')[0].replace(/(_\d+x\d*)?\.(webp|jpe?g|png)$/, ''), price: (a.querySelector('.dm-sc__now')?.innerText || '').trim(), st: (a.querySelector('.dm-sc__status')?.innerText || '').trim(), badge: (a.querySelector('.dm-sc__badge')?.innerText || '').trim() }])),
         ox: document.documentElement.scrollWidth > innerWidth,
       };
     });
