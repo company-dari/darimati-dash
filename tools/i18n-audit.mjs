@@ -11,14 +11,22 @@ const L = [ // 나라, 브라우저 언어, 주소 앞
   ['JP', 'ja-JP', '/ja'], ['US', 'en-US', '/en'], ['DE', 'de-DE', '/de'], ['FR', 'fr-FR', '/fr'], ['ES', 'es-ES', '/es'],
   ['IT', 'it-IT', '/it'], ['NL', 'nl-NL', '/nl'], ['PT', 'pt-PT', '/pt'], ['FI', 'fi-FI', '/fi'], ['TH', 'th-TH', '/th'], ['KR', 'ko-KR', ''],
 ].filter(x => !ONLY.length || ONLY.includes(x[0]));
-const PAGES = [['home', '/'], ['beige', '/products/br-001-sand-beige'], ['grey', '/products/br-001-oyster-grey'], ['black', '/products/br-001-core-black-new-color'], ['cap', '/products/cap']];
+let PAGES = [['home', '/'], ['beige', '/products/br-001-sand-beige'], ['grey', '/products/br-001-oyster-grey'], ['black', '/products/br-001-core-black-new-color'], ['cap', '/products/cap']];
+// 12/3 지운님 「모든 모델 가격 노출」: 점검 목록을 손으로 적지 말고 판매 중 전체 상품(products.json) + 목록 화면을 자동으로 (ALLPROD=1)
+if (process.env.ALLPROD) {
+  const j = await (await fetch(`${B}/products.json?limit=250`)).json();
+  PAGES = [['home', '/'], ['all', '/collections/all'], ['best', '/collections/best-seller'], ['search', '/search?q=BR-001'],
+    ...j.products.map(x => [x.handle.replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'p' + x.id, '/products/' + encodeURIComponent(x.handle)])];
+  console.log('ALLPROD', PAGES.length, PAGES.map(x => x[0]).join(' '));
+}
 fs.mkdirSync('out', { recursive: true });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const rows = [];
 const b = await chromium.launch();
 for (const [cc, lang, pre] of L) {
   const ctx = await b.newContext({ locale: lang, viewport: { width: 390, height: 844 }, deviceScaleFactor: 1,
-    extraHTTPHeaders: { 'Accept-Language': lang + ',' + lang.split('-')[0] + ';q=0.9' } });
+    extraHTTPHeaders: { 'Accept-Language': lang + ',' + lang.split('-')[0] + ';q=0.9',
+      ...(cc === 'JP' ? { Referer: 'https://www.google.co.jp/' } : {}) } }); // 12/3 일본 손님=구글 재팬·야후 검색으로 들어옴
   const p = await ctx.newPage();
   for (const [name, path] of PAGES) {
     const r = { cc, lang, page: name };
@@ -32,7 +40,7 @@ for (const [cc, lang, pre] of L) {
         const lines = main.innerText.split('\n').map(s => s.trim()).filter(s => s.length > 2);
         const hangul = lines.filter(s => /[가-힣]/.test(s));
         const enSent = lines.filter(s => /^[A-Za-z0-9 ,.'’—\-!?&:()/%·→↑]+$/.test(s) && s.split(' ').length >= 4);
-        const prices = [...new Set((main.innerText.match(/(₩\s?[\d,]+|\$\s?[\d,.]+|€\s?[\d,.]+|[\d.,]+\s?€|¥\s?[\d,]+)/g) || []))].slice(0, 6);
+        const prices = [...new Set((main.innerText.match(/(₩\s?[\d,]+|[\d,]+\s?원|\$\s?[\d,.]+|€\s?[\d,.]+|[\d.,]+\s?€|¥\s?[\d,]+|[\d,]+\s?円)/g) || []))].slice(0, 8);
         const chat = [...main.querySelectorAll('[data-dm-open-chat]')].filter(a => a.offsetParent).map(a => a.innerText.trim().slice(0, 40));
         const kakao = [...main.querySelectorAll('a[href*="kakao"]')].filter(a => a.offsetParent).map(a => a.innerText.trim().slice(0, 40));
         return { locale: window.Shopify?.locale, cur: window.Shopify?.currency?.active, market: document.documentElement.lang,

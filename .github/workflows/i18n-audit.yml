@@ -7,6 +7,10 @@ on:
         description: '나라 코드 (비우면 전부) 예) JP DE'
         required: false
         default: ''
+      allprod:
+        description: '1 = 판매 중 전체 상품·목록·검색 화면까지'
+        required: false
+        default: ''
       preview_theme_id:
         description: 미리보기 테마 번호(비우면 라이브)
         required: false
@@ -25,6 +29,7 @@ jobs:
           LANGS: ${{ inputs.langs }}
           PV: ${{ inputs.preview_theme_id }}
           PARTNERS: '1'
+          ALLPROD: ${{ inputs.allprod }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
