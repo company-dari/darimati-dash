@@ -33,7 +33,7 @@ if (process.env.START) {
     const seen = new Set(PAGES.map(x => x[1]));
     for (const h of hrefs) {
       const u = new URL(h); let path = u.pathname.replace(/^\/(en|ja|de|fr|es|it|nl|pt|fi|th)(?=\/|$)/, '') || '/';
-      if (/^\/(account|cart|checkout|tools)/.test(path) || seen.has(path)) continue;
+      if (/^\/(account|cart|checkout|tools|customer_authentication)/.test(path) || seen.has(path)) continue;
       seen.add(path); PAGES.push(['nav' + path.replace(/[^a-z0-9]+/gi, '-').slice(0, 28), path]);
     }
     console.log('FOLLOW', PAGES.length, PAGES.map(x => x[1]).join(' '));
@@ -59,7 +59,7 @@ for (const [cc, lang, pre] of L) {
       await wait(2500);
       Object.assign(r, await p.evaluate(() => {
         const main = document.querySelector('main') || document.body;
-        const chromeHangul = [...document.querySelectorAll('header, footer')].flatMap(e => e.innerText.split('\n')).map(s => s.trim()).filter(s => /[가-힣]/.test(s)).slice(0, 10);
+        const chromeHangul = [...document.querySelectorAll('header, footer')].filter(e => e.checkVisibility?.() ?? e.offsetParent).flatMap(e => e.innerText.split('\n')).map(s => s.trim()).filter(s => /[가-힣]/.test(s)).slice(0, 10);
         const lines = main.innerText.split('\n').map(s => s.trim()).filter(s => s.length > 2);
         const hangul = lines.filter(s => /[가-힣]/.test(s));
         const enSent = lines.filter(s => /^[A-Za-z0-9 ,.'’—\-!?&:()/%·→↑]+$/.test(s) && s.split(' ').length >= 4);
