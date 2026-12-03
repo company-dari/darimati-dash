@@ -19,6 +19,26 @@ if (process.env.ALLPROD) {
     ...j.products.map(x => [x.handle.replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'p' + x.id, '/products/' + encodeURIComponent(x.handle)])];
   console.log('ALLPROD', PAGES.length, PAGES.map(x => x[0]).join(' '));
 }
+// 12/3 지운님 「Jeff 전용 링크 영문 점검 — 이 페이지 보다가 다른 데로 넘어가도 오류 없이」: 비공개 시작 페이지(START) + 그 페이지 헤더·푸터·메뉴 링크 자동 수집(FOLLOW=1)
+if (process.env.START) {
+  const st = process.env.START.split(/\s+/).filter(Boolean);
+  if (!process.env.ALLPROD) PAGES = [];
+  PAGES.unshift(...st.map(x => ['start-' + x.split('/').pop().slice(0, 24), x]));
+  if (process.env.FOLLOW) {
+    const bb = await chromium.launch(); const pg = await (await bb.newContext({ locale: 'en-US' })).newPage();
+    await pg.goto(`${B}/en${st[0]}?country=US`, { waitUntil: 'networkidle', timeout: 90000 });
+    const hrefs = await pg.evaluate(() => [...document.querySelectorAll('header a[href], footer a[href], nav a[href], [id*="menu" i] a[href], [class*="drawer" i] a[href]')]
+      .map(a => a.href).filter(h => h.startsWith(location.origin)));
+    await bb.close();
+    const seen = new Set(PAGES.map(x => x[1]));
+    for (const h of hrefs) {
+      const u = new URL(h); let path = u.pathname.replace(/^\/(en|ja|de|fr|es|it|nl|pt|fi|th)(?=\/|$)/, '') || '/';
+      if (/^\/(account|cart|checkout|tools)/.test(path) || seen.has(path)) continue;
+      seen.add(path); PAGES.push(['nav' + path.replace(/[^a-z0-9]+/gi, '-').slice(0, 28), path]);
+    }
+    console.log('FOLLOW', PAGES.length, PAGES.map(x => x[1]).join(' '));
+  }
+}
 fs.mkdirSync('out', { recursive: true });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const rows = [];
@@ -37,13 +57,14 @@ for (const [cc, lang, pre] of L) {
       await wait(2500);
       Object.assign(r, await p.evaluate(() => {
         const main = document.querySelector('main') || document.body;
+        const chromeHangul = [...document.querySelectorAll('header, footer')].flatMap(e => e.innerText.split('\n')).map(s => s.trim()).filter(s => /[가-힣]/.test(s)).slice(0, 10);
         const lines = main.innerText.split('\n').map(s => s.trim()).filter(s => s.length > 2);
         const hangul = lines.filter(s => /[가-힣]/.test(s));
         const enSent = lines.filter(s => /^[A-Za-z0-9 ,.'’—\-!?&:()/%·→↑]+$/.test(s) && s.split(' ').length >= 4);
         const prices = [...new Set((main.innerText.match(/(₩\s?[\d,]+|[\d,]+\s?원|\$\s?[\d,.]+|€\s?[\d,.]+|[\d.,]+\s?€|¥\s?[\d,]+|[\d,]+\s?円)/g) || []))].slice(0, 8);
         const chat = [...main.querySelectorAll('[data-dm-open-chat]')].filter(a => a.offsetParent).map(a => a.innerText.trim().slice(0, 40));
         const kakao = [...main.querySelectorAll('a[href*="kakao"]')].filter(a => a.offsetParent).map(a => a.innerText.trim().slice(0, 40));
-        return { locale: window.Shopify?.locale, cur: window.Shopify?.currency?.active, market: document.documentElement.lang,
+        return { chromeHangul, title: document.title.slice(0, 60), locale: window.Shopify?.locale, cur: window.Shopify?.currency?.active, market: document.documentElement.lang,
                  lines: lines.length, hangul, enSent, prices, chat, kakao, fbq: typeof window.fbq, jc: [...document.querySelectorAll('.dm-jc')].map(e => e.innerText.slice(0, 60)),
                  atc: [...document.querySelectorAll('form[action*="/cart/add"] [type=submit]')].filter(e => e.offsetParent).length,
                  rvq: [...main.querySelectorAll('[data-p8-rv]')].filter(e => e.offsetParent).map(e => e.innerText.slice(0, 50)),

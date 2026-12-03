@@ -7,6 +7,14 @@ on:
         description: '나라 코드 (비우면 전부) 예) JP DE'
         required: false
         default: ''
+      start:
+        description: '시작 페이지 경로(띄어쓰기로 여러 개) 예) /products/vt-001-jeff — 비공개 링크 점검'
+        required: false
+        default: ''
+      follow:
+        description: '1 = 시작 페이지의 헤더·푸터·메뉴 링크(우리 사이트)를 따라가서 같이 점검'
+        required: false
+        default: ''
       allprod:
         description: '1 = 판매 중 전체 상품·목록·검색 화면까지'
         required: false
@@ -30,6 +38,8 @@ jobs:
           PV: ${{ inputs.preview_theme_id }}
           PARTNERS: '1'
           ALLPROD: ${{ inputs.allprod }}
+          START: ${{ inputs.start }}
+          FOLLOW: ${{ inputs.follow }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
