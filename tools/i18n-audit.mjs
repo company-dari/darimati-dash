@@ -26,7 +26,7 @@ if (process.env.START) {
   PAGES.unshift(...st.map(x => ['start-' + x.split('/').pop().slice(0, 24), x]));
   if (process.env.FOLLOW) {
     const bb = await chromium.launch(); const pg = await (await bb.newContext({ locale: 'en-US' })).newPage();
-    await pg.goto(`${B}/en${st[0]}?country=US`, { waitUntil: 'networkidle', timeout: 90000 });
+    await pg.goto(`${B}/en${st[0]}?country=US`, { waitUntil: 'load', timeout: 90000 }); await pg.waitForTimeout(4000);
     const hrefs = await pg.evaluate(() => [...document.querySelectorAll('header a[href], footer a[href], nav a[href], [id*="menu" i] a[href], [class*="drawer" i] a[href]')]
       .map(a => a.href).filter(h => h.startsWith(location.origin)));
     await bb.close();
@@ -52,7 +52,9 @@ for (const [cc, lang, pre] of L) {
     const r = { cc, lang, page: name };
     try {
       const url = `${B}${pre}${path === '/' && pre ? '' : path}?country=${cc}${PV}`;
-      const resp = await p.goto(url, { waitUntil: 'networkidle', timeout: 90000 });
+      // 12/3 영상 반복 재생 페이지(VT-001)는 networkidle 이 영영 안 옴 → load 후 25초까지만 기다림
+      const resp = await p.goto(url, { waitUntil: 'load', timeout: 90000 });
+      await p.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
       r.http = resp?.status();
       await wait(2500);
       Object.assign(r, await p.evaluate(() => {
