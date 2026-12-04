@@ -11,6 +11,7 @@ TODAY = datetime.date.today()
 
 
 def slack(text):
+    print("[슬랙 끔 12/04 지운님 「다 꺼라」]", text[:300]); return  # 되살리려면 이 줄 삭제
     if not HOOK.startswith("https://"):
         print("SLACK_WEBHOOK 없음 — 알림을 못 보냄"); sys.exit(1)
     urllib.request.urlopen(urllib.request.Request(HOOK, data=json.dumps({"text": text}).encode(),
