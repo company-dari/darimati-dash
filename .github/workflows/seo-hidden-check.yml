@@ -35,7 +35,8 @@ jobs:
           echo "RESULT ok=$ok bad=$bad"
           [ "$bad" = 0 ]
       - name: slack
-        if: ${{ inputs.slack_text != '' }}
+        # 12/04 지운님 「다 끄고」 → 슬랙 알림 끔 (점검·맥 알림·과제판 기록은 그대로)
+        if: false
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
           TEXT: ${{ inputs.slack_text }}

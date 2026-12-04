@@ -66,9 +66,9 @@ jobs:
           restore-keys: watchdog-sent-
 
       - name: 문제가 있으면 슬랙으로 알리기
+        if: false  # 12/04 지운님 「다 끄고」 → 슬랙 끔 (점검·깃허브 이슈는 그대로)
         # 10/30 사장님 「문제 있으면 슬랙에 알림」 — 모든 점검 문제를 하루 한 번 한 메시지로 (원래는 파트너 정산만)
         # 맥이 꺼져 있어도 클라우드가 알린다. 문제 없으면 보내지 않는다(소음 방지)
-        if: always()
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
