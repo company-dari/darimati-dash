@@ -1,0 +1,37 @@
+name: 국내 메타 운영판 사본 (1시간마다)
+# 12/5 지운님 「1」 — claude.ai 운영판과 같은 화면, 숫자만 매시 새로 계산 (kr-meta/build.py)
+# 깃허브 예약은 늦거나 빠질 수 있음 → 지운님 맥 launchd 도 매시 깨움 · 실패하면 이슈(라벨 kr-meta)
+on:
+  schedule: [{ cron: '7 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: write, issues: write }
+concurrency: { group: kr-meta, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { TZ: Asia/Seoul }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q cryptography
+      - name: 숫자 계산·화면 만들기
+        env:
+          HUB_PIN: ${{ secrets.HUB_PIN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+        run: python3 kr-meta/build.py
+      - name: 올리기
+        run: |
+          git config user.name "kr-meta-bot"; git config user.email "actions@users.noreply.github.com"
+          git add kr-meta/index.html kr-meta/at.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "국내 메타 운영판 사본 $(date '+%m/%d %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && exit 0; sleep 5; done; exit 1
+      - name: 실패 알림 (이슈)
+        if: failure()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          n=$(gh issue list --state open --label kr-meta --json number -q '.[0].number')
+          m="국내 메타 운영판 사본 갱신 실패 — ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (화면은 지난 숫자 유지)"
+          if [ -n "$n" ]; then gh issue comment "$n" -b "$m"; else gh label create kr-meta -c d73a4a 2>/dev/null; gh issue create -t "🚨 국내 메타 운영판 사본 갱신 실패" -b "$m" -l kr-meta; fi
