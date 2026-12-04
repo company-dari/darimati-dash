@@ -237,6 +237,22 @@ else:
     else:
         say(f'- ✅ `{latest}` ({hours:.1f}시간 전) · 파트너 {len(stamps)}명 화면')
 
+# ── ⑤-3 국내 메타 운영판 자동 사본 (12/5) ─────────────────────────────
+#    매시 갱신(kr-meta.yml + 맥 깨움). 6시간 넘게 확인 기록이 없으면 멈춘 것.
+say('')
+say('## ⑤-3 국내 메타 운영판 사본')
+try:
+    _a = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'kr-meta', 'at.json'), encoding='utf-8'))
+    _h = (datetime.now(KST) - datetime.strptime(_a['checked'], '%Y-%m-%d %H:%M').replace(tzinfo=KST)).total_seconds() / 3600
+    if _h > 6:
+        problems.append(f"국내 메타 운영판 사본이 {_h:.0f}시간째 멈춤 (마지막 확인 {_a['checked']}) — Actions 「국내 메타 운영판 사본」 실행 기록 확인")
+        say(f"- 🔴 마지막 확인 `{_a['checked']}` — **{_h:.0f}시간 묵음**")
+    else:
+        say(f"- ✅ 마지막 확인 `{_a['checked']}` ({_h:.1f}시간 전) · 숫자 기준 `{_a['numbers_at']}`")
+except Exception as _e:
+    problems.append(f'국내 메타 운영판 사본 상태 파일을 못 읽음: {_e}')
+    say('- 🔴 상태 파일 없음')
+
 # ── ⑥ 네이버 상품 재고 ───────────────────────────────────────────────
 #    광고·QR이 보내는 목적지가 품절이면 그 순간부터 광고비가 그대로 샌다.
 #    2026-08-18: 광고가 몰리는 원본 상품이 슈팅배송 재고 13개인 걸 우연히 발견했다.
