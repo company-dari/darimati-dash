@@ -29,6 +29,7 @@ STORE = "pgwbea-fc.myshopify.com"
 # 광고 이름 → 카드 정보(페르소나 번호·훅 번호·영상 파일). 새 광고는 한 줄 추가 (~/ad-ops/boards/kr-meta-launch/fill.py 와 같이)
 CARDS = {
     "C5_신청성공_티켓v4": {"p": "", "h": "2", "src": "m/c5_ticket_v4.mp4"},
+    "C6_간호사_수술신발편했어요": {"p": "", "h": "", "src": "https://www.instagram.com/reel/DgjHxEqhT27/"},   # 12/5 켜짐 · 영상 원본 맥에 없음 → 릴스 링크
 }
 
 
