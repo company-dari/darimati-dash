@@ -30,6 +30,7 @@ STORE = "pgwbea-fc.myshopify.com"
 CARDS = {
     "C5_신청성공_티켓v4": {"p": "", "h": "2", "src": "m/c5_ticket_v4.mp4"},
     "C6_간호사_수술신발편했어요": {"p": "", "h": "", "src": "https://www.instagram.com/reel/DgjHxEqhT27/"},   # 12/5 켜짐 · 영상 원본 맥에 없음 → 릴스 링크
+    "C7_김대환_프로골퍼_VT001": {"p": "", "h": "", "src": "https://www.instagram.com/reel/Dgmoth6hJia/"},   # 12/6 VT-001 판매 시작 · 영상 26MB → 릴스 링크
 }
 
 
