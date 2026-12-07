@@ -25,8 +25,8 @@ const H = await p.evaluate(() => document.documentElement.scrollHeight);
 for (let y = 0; y <= H; y += 300) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(250); }
 await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(1500);
 // 누름 시험: 첫 사이즈 선택지·「후기」 관련 버튼·아무 상품 링크 아닌 버튼 하나
-for (const sel of ['input[type="radio"]', 'button:has-text("후기")', 'summary']) {
-  try { const el = p.locator(sel).first(); if (await el.count()) { await el.click({ timeout: 2000, force: true }); await p.waitForTimeout(600); } } catch (e) {}
+for (const sel of ['[id*="__main"] input[type="radio"]:visible, [id*="__main"] label:visible', '[id*="__main"] button:visible', '[id*="__pdp8"] button:visible, [id*="__pdp8"] a:visible']) {
+  try { const el = p.locator(sel).first(); if (await el.count()) { await el.scrollIntoViewIfNeeded(); await el.click({ timeout: 3000, noWaitAfter: true }); if (p.url().split('?')[0] !== URL.split('?')[0]) await p.goBack(); await p.waitForTimeout(600); } } catch (e) {}
 }
 await p.waitForTimeout(2500);
 const info = await p.evaluate(() => { const B = window.__dmBehave; return B ? { flag: B.flag, layout: B.layout, secs: B.secs.map(s => s.i + '.' + s.k + (s.seen ? ' ✓' : ' ·') + ' ' + Math.round((s.ms + (s.on ? Date.now() - s.on : 0)) / 1000) + 's ' + s.h), clicks: B.clicks } : null; });
