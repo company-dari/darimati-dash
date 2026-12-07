@@ -46,6 +46,8 @@ window.QR = {
     "f45-beomgye-hybrid": "https://www.darimati.us/products/br-001-core-black-f45-beomgye-hybrid?utm_source=f45-beomgye&utm_medium=partner&utm_campaign=f45-beomgye-hybrid&utm_content=qr",
     "bigbro-sangdo": "https://www.darimati.us/products/br-001-core-black-bigbro-sangdo?utm_source=bigbro-sangdo&utm_medium=partner&utm_campaign=bigbro-sangdo&utm_content=qr",
     "f45-godeok-hybrid": "https://www.darimati.us/products/br-001-core-black-f45-godeok-hybrid?utm_source=f45-godeok&utm_medium=partner&utm_campaign=f45-godeok-hybrid&utm_content=qr",
-    "gym-congo-hybrid": "https://www.darimati.us/products/br-001-core-black-gym-congo?utm_source=gym-congo&utm_medium=partner&utm_campaign=gym-congo-hybrid&utm_content=qr"
+    "gym-congo-hybrid": "https://www.darimati.us/products/br-001-core-black-gym-congo?utm_source=gym-congo&utm_medium=partner&utm_campaign=gym-congo-hybrid&utm_content=qr",
+    "revl-gangnam-hybrid": "https://www.darimati.us/products/br-001-core-black-revl-gangnam?utm_source=revl-gangnam&utm_medium=partner&utm_campaign=revl-gangnam-hybrid&utm_content=qr",
+    "revl-gangnam-insta": "https://www.darimati.us/pages/trial-follow?utm_source=revl-gangnam&utm_medium=partner&utm_campaign=revl-gangnam-trial&utm_content=qr"
   }
 };
