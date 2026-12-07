@@ -11,7 +11,9 @@ const p = await ctx.newPage();
 if (MODE === 'human') await p.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); });
 const tr = [];
 await ctx.route(/facebook\.com\/tr/, r => { const m = r.request().url().match(/[?&]ev=([^&]+)/); const cd = decodeURIComponent((r.request().url().match(/cd\[(sec|depth|el)\]=([^&]+)/) || [, , ''])[2]); if (m) tr.push(decodeURIComponent(m[1]) + (cd ? ':' + cd : '')); r.abort(); });  // 점검이라 메타로 실제 발송은 막고 기록만
-await p.goto(URL, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(3000);
+const res = await p.goto(URL, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(3000);
+console.log('HTTP', res && res.status(), '| url', p.url().slice(0, 120));
+console.log('PAGE', JSON.stringify(await p.evaluate(() => ({ title: document.title.slice(0, 60), theme: window.Shopify && Shopify.theme && Shopify.theme.id, dmLoaded: !!window.__dmTrackLoaded, fbq: typeof window.fbq, sections: document.querySelectorAll('[id^="shopify-section-"]').length }))));
 const H = await p.evaluate(() => document.documentElement.scrollHeight);
 for (let y = 0; y <= H; y += 300) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(250); }
 await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(1500);
