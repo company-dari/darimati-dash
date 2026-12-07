@@ -12,7 +12,7 @@ window.QR = {
     "f45-boramae": "https://www.darimati.us/pages/br001-f45-boramae",
     "f45-sinyongsan": "https://www.darimati.us/pages/br001-f45-sinyongsan",
     "anytime": "https://www.darimati.us/pages/br001-anytime",
-    "f45-hapjeong": "https://www.darimati.us/pages/br001-f45-hapjeong-20?utm_source=f45&utm_medium=partner&utm_campaign=hapjeong20&utm_content=qr",
+    "f45-hapjeong": "https://www.darimati.us/products/br-001-core-black-f45-hapjeong-hybrid?utm_source=f45-hapjeong&utm_medium=partner&utm_campaign=f45-hapjeong-hybrid&utm_content=qr",
     "f45-dangsan": "https://www.darimati.us/pages/br001-f45-dangsan",
     "f45-songdo": "https://www.darimati.us/pages/br001-f45-songdo",
     "f45-suyu": "https://www.darimati.us/pages/br001-f45-suyu",
@@ -48,6 +48,8 @@ window.QR = {
     "f45-godeok-hybrid": "https://www.darimati.us/products/br-001-core-black-f45-godeok-hybrid?utm_source=f45-godeok&utm_medium=partner&utm_campaign=f45-godeok-hybrid&utm_content=qr",
     "gym-congo-hybrid": "https://www.darimati.us/products/br-001-core-black-gym-congo?utm_source=gym-congo&utm_medium=partner&utm_campaign=gym-congo-hybrid&utm_content=qr",
     "revl-gangnam-hybrid": "https://www.darimati.us/products/br-001-core-black-revl-gangnam?utm_source=revl-gangnam&utm_medium=partner&utm_campaign=revl-gangnam-hybrid&utm_content=qr",
-    "revl-gangnam-insta": "https://www.darimati.us/pages/trial-follow?utm_source=revl-gangnam&utm_medium=partner&utm_campaign=revl-gangnam-trial&utm_content=qr"
+    "revl-gangnam-insta": "https://www.darimati.us/pages/trial-follow?utm_source=revl-gangnam&utm_medium=partner&utm_campaign=revl-gangnam-trial&utm_content=qr",
+    "f45-seongsu-trial": "https://www.darimati.us/pages/trial-survey?gym=f45-seongsu&utm_source=f45-seongsu&utm_medium=partner&utm_campaign=f45-seongsu-trial-survey&utm_content=qr",
+    "f45-trial": "https://www.darimati.us/pages/trial-survey?utm_source=f45&utm_medium=partner&utm_campaign=f45-trial-survey&utm_content=qr"
   }
 };
