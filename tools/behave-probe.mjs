@@ -1,0 +1,29 @@
+// 행동 기록(dm-behave) 점검 — 상세 페이지를 폰 크기 실제 브라우저로 열어 구간 인식·스크롤·누름 이벤트를 확인 (12/07)
+// 사용: node tools/behave-probe.mjs "<주소>" [human|bot]
+//   human = 자동화 표시를 끈 브라우저(손님처럼) → 메타 이벤트가 나가야 정상
+//   bot   = 기본 자동화 브라우저 → 우리 이벤트가 메타로 안 나가야 정상(점검 로봇 제외)
+import { chromium, devices } from 'playwright';
+const URL = process.argv[2], MODE = process.argv[3] || 'human';
+const b = await chromium.launch(MODE === 'human' ? { args: ['--disable-blink-features=AutomationControlled'] } : {});
+const ctx = await b.newContext({ ...devices['iPhone 13'], locale: 'ko-KR' });
+await ctx.addCookies([{ name: 'localization', value: 'KR', domain: 'darimati.us', path: '/' }]);
+const p = await ctx.newPage();
+if (MODE === 'human') await p.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); });
+const tr = [];
+await ctx.route(/facebook\.com\/tr/, r => { const m = r.request().url().match(/[?&]ev=([^&]+)/); const cd = decodeURIComponent((r.request().url().match(/cd\[(sec|depth|el)\]=([^&]+)/) || [, , ''])[2]); if (m) tr.push(decodeURIComponent(m[1]) + (cd ? ':' + cd : '')); r.abort(); });  // 점검이라 메타로 실제 발송은 막고 기록만
+await p.goto(URL, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(3000);
+const H = await p.evaluate(() => document.documentElement.scrollHeight);
+for (let y = 0; y <= H; y += 300) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(250); }
+await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(1500);
+// 누름 시험: 첫 사이즈 선택지·「후기」 관련 버튼·아무 상품 링크 아닌 버튼 하나
+for (const sel of ['input[type="radio"]', 'button:has-text("후기")', 'summary']) {
+  try { const el = p.locator(sel).first(); if (await el.count()) { await el.click({ timeout: 2000, force: true }); await p.waitForTimeout(600); } } catch (e) {}
+}
+await p.waitForTimeout(2500);
+const info = await p.evaluate(() => { const B = window.__dmBehave; return B ? { flag: B.flag, layout: B.layout, secs: B.secs.map(s => s.i + '.' + s.k + (s.seen ? ' ✓' : ' ·') + ' ' + Math.round((s.ms + (s.on ? Date.now() - s.on : 0)) / 1000) + 's'), clicks: B.clicks } : null; });
+console.log('MODE', MODE, '| webdriver', await p.evaluate(() => navigator.webdriver));
+console.log('BEHAVE', JSON.stringify(info, null, 1));
+const ours = tr.filter(e => /^DM(SectionView|Scroll|Click)/.test(e));
+console.log('META_SENT_ALL', tr.length, '| OURS', ours.length);
+console.log('OURS_LIST', JSON.stringify(ours));
+await b.close();
