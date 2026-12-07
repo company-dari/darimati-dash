@@ -6,14 +6,14 @@ import { chromium, devices } from 'playwright';
 const URL = process.argv[2], MODE = process.argv[3] || 'human';
 const b = await chromium.launch(MODE === 'human' ? { args: ['--disable-blink-features=AutomationControlled'] } : {});
 const ctx = await b.newContext({ ...devices['iPhone 13'], locale: 'ko-KR' });
-await ctx.addCookies([{ name: 'localization', value: 'KR', domain: 'darimati.us', path: '/' }]);
+await ctx.addCookies(['localization', 'cart_currency'].map((n, i) => ({ name: n, value: i ? 'KRW' : 'KR', domain: 'darimati.us', path: '/' })));
 const p = await ctx.newPage();
 if (MODE === 'human') await p.addInitScript(() => { Object.defineProperty(navigator, 'webdriver', { get: () => false }); });
 const tr = [];
 await ctx.route(/facebook\.com\/tr/, r => { const m = r.request().url().match(/[?&]ev=([^&]+)/); const cd = decodeURIComponent((r.request().url().match(/cd\[(sec|depth|el)\]=([^&]+)/) || [, , ''])[2]); if (m) tr.push(decodeURIComponent(m[1]) + (cd ? ':' + cd : '')); r.abort(); });  // 점검이라 메타로 실제 발송은 막고 기록만
 let res = await p.goto(URL, { waitUntil: 'load', timeout: 60000 });
 // 깃허브 서버는 미국 → 한국 전용 상품은 404. 쇼피파이 나라 바꾸기 양식으로 한국 지정 후 다시 (pdp-probe 와 같은 방법)
-if (res && res.status() === 404 || !(await p.evaluate(() => (window.Shopify && Shopify.currency && Shopify.currency.active) === 'KRW'))) {
+if (!(await p.evaluate(() => (window.Shopify && Shopify.currency && Shopify.currency.active) === 'KRW'))) {
   await p.evaluate(async () => { const f = new FormData(); f.append('form_type', 'localization'); f.append('utf8', '✓'); f.append('_method', 'put'); f.append('country_code', 'KR'); f.append('return_to', '/'); await fetch('/localization', { method: 'POST', body: f, credentials: 'include' }); });
   res = await p.goto(URL, { waitUntil: 'load', timeout: 60000 });
 }
