@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-30 21:32 KST",
+ "generated_at": "2026-12-10 22:46 KST",
  "KR": {
   "br-001-oyster-grey": 149000,
   "br-001-sand-beige": 149000,
@@ -11,7 +11,8 @@
   "cap": 32900,
   "shoe-bag": 36900,
   "towel": 13900,
-  "다리마티-easy-swap-lace-lock-신발끈": 9900
+  "다리마티-easy-swap-lace-lock-신발끈": 9900,
+  "clear-line-headband": 24900
  },
  "markets": {
   "US": "USD",
@@ -20,40 +21,46 @@
  },
  "expect": {
   "US": {
-   "br-001-oyster-grey": 199700,
-   "br-001-sand-beige": 199700,
-   "br-001-core-black-new-color": 213100,
-   "br-001-core-black-gb": 213100,
+   "br-001-oyster-grey": 213100,
+   "br-001-sand-beige": 213100,
+   "br-001-core-black-new-color": 219800,
+   "br-001-core-black-gb": 219800,
+   "vt-001-hybrid-elite-traning-shoes": 226500,
    "dari-magazine-issue-1": 29500,
    "다리매거진-issue-1-dari-seoul-travel-journal-hannam-special-edition": 30800,
    "cap": 52300,
    "shoe-bag": 59000,
    "towel": 22800,
-   "다리마티-easy-swap-lace-lock-신발끈": 16100
+   "다리마티-easy-swap-lace-lock-신발끈": 16100,
+   "clear-line-headband": 38900
   },
   "DE": {
    "br-001-oyster-grey": 207500,
    "br-001-sand-beige": 207500,
    "br-001-core-black-new-color": 222500,
    "br-001-core-black-gb": 222500,
+   "vt-001-hybrid-elite-traning-shoes": 267200,
    "dari-magazine-issue-1": 29900,
    "다리매거진-issue-1-dari-seoul-travel-journal-hannam-special-edition": 31400,
    "cap": 55200,
    "shoe-bag": 61200,
    "towel": 23900,
-   "다리마티-easy-swap-lace-lock-신발끈": 16400
+   "다리마티-easy-swap-lace-lock-신발끈": 16400,
+   "clear-line-headband": 40300
   },
   "JP": {
-   "br-001-oyster-grey": 160300,
-   "br-001-sand-beige": 160300,
+   "br-001-oyster-grey": 168800,
+   "br-001-sand-beige": 168800,
    "br-001-core-black-new-color": 168800,
    "br-001-core-black-gb": 168800,
+   "vt-001-hybrid-elite-traning-shoes": 186600,
    "dari-magazine-issue-1": 22900,
    "다리매거진-issue-1-dari-seoul-travel-journal-hannam-special-edition": 24600,
    "cap": 42400,
    "shoe-bag": 47500,
    "towel": 17800,
-   "다리마티-easy-swap-lace-lock-신발끈": 12700
+   "다리마티-easy-swap-lace-lock-신발끈": 12700,
+   "clear-line-headband": 31400
   }
  }
 }
