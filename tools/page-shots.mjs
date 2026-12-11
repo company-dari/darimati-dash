@@ -27,6 +27,9 @@ for (const [name, url] of T) {
     await p.setViewportSize({ width: 390, height: 844 });
     await p.evaluate(() => document.querySelectorAll('.product-details details').forEach(d => d.open = false));
   }
+  // 사이즈 상담 버튼 눌러 보기(한국어=카카오 창 / 외국어=쇼피파이 채팅)
+  const g = p.locator('.product-details .dmc-bh__guide').first();
+  if (await g.count()) { await g.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); await p.screenshot({ path: `shots/${name}-5a-guide.jpg`, type: 'jpeg', quality: 80 }); await g.click(); await p.waitForTimeout(3500); await p.screenshot({ path: `shots/${name}-5b-guide-click.jpg`, type: 'jpeg', quality: 80 }); }
   for (let y = 0; y < 30000; y += 600) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(80); }
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(800);
   await p.screenshot({ path: `shots/${name}-4-full.jpg`, type: 'jpeg', quality: 55, fullPage: true });
