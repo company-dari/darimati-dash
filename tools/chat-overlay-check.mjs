@@ -4,7 +4,9 @@ const urls = process.argv[2].split(';');
 const b = await chromium.launch(); const out = [];
 for (const u of urls) for (const [w, h] of [[1440, 900], [1720, 730]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, locale: 'en-US' }); const p = await ctx.newPage();
-  await p.goto(u, { waitUntil: 'networkidle', timeout: 90000 }); await p.waitForTimeout(5000);
+  await p.goto(u, { waitUntil: 'networkidle', timeout: 90000 });
+  for (let i = 0; i < 12; i++) { await p.mouse.move(200 + i * 40, 300 + i * 10); await p.mouse.wheel(0, i % 2 ? 120 : -120); await p.waitForTimeout(1500); if (await p.$('shopify-chat[shell-ready]')) break; }
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(1500);
   const r = await p.evaluate(() => {
     const ready = !!document.querySelector('shopify-chat[shell-ready]');
     const blocked = new Set(), ok = new Set();
