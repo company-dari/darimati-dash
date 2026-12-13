@@ -1,15 +1,15 @@
 {
  "version": 1,
- "generated_at": "2026-11-22",
- "based_on": 419,
+ "generated_at": "2026-12-14",
+ "based_on": 860,
  "made_by": "AI 주간 자동 (Claude) · 사장님 승인 전",
- "headline": "발볼이 넓어도 편하고,\n운동부터 출근길까지 한 켤레로",
+ "headline": "발볼이 넓어도 편하고,\n운동부터 서서 일하는 날까지 한 켤레로",
  "pros": [
-  "발볼이 넓거나 발등이 높아도 눌리지 않는다는 후기가 많아요",
-  "러닝머신·런지·하이록스에서 미끄러지지 않고 발목을 잘 잡아줘요",
-  "운동 끝나고 출근·산책에도 그대로 신을 만큼 깔끔해요"
+  "발볼이 넓거나 발등이 높아도 끈으로 조절해 편하게 신었다는 후기가 많아요",
+  "런지·스쿼트·F45 같은 운동에서 가볍고 발이 안정적으로 느껴진대요",
+  "출근·여행·서서 일하는 날에도 갈아 신지 않고 그대로 신었다는 후기가 있어요"
  ],
- "note": "말랑한 쿠션보다 바닥이 느껴지는 탄탄한 타입이라 처음엔 단단하게 느껴질 수 있어요. 앞쪽 공간이 넉넉해 길이가 살짝 남는다는 후기가 많고, 발이 얇거나 뒤꿈치·발등이 헐거우면 끈을 더 조여야 했다는 후기가 있어요. 반대로 발등이 답답하면 끈을 풀면 괜찮았다는 후기도 있고, 밝은 색이라 먼지·오염이 눈에 띈다는 후기도 있어요.",
+ "note": "말랑한 쿠션보다 바닥이 느껴지는 탄탄한 타입이라 처음엔 단단하게 느껴질 수 있고, 빠르게 달리는 날엔 원래 신던 러닝화가 더 편했다는 후기도 있어요. 앞쪽 공간이 넉넉해 길이가 남는다는 후기가 많아, 사이즈를 한 치수 작게 교환했다는 분도 있어요. 발이 얇거나 뒤꿈치가 헐거우면 끈을 조이거나 깔창을 더 넣었고, 발등이 답답하면 끈을 풀면 괜찮았다는 후기도 있어요. 밝은 색이라 먼지·오염이 눈에 띈다는 후기도 있어요.",
  "fit": [
   {
    "label": "사이즈",
@@ -98,7 +98,18 @@
   "48da807f-56c8-43f2-befb-7a6cab4f9c6b",
   "413728ec-9971-44ae-9cbe-ceaf327d2782",
   "74fcef19-a318-4b08-9f97-4249c900612a",
-  "d717e0a3-f14b-4593-be21-4be718b08225"
+  "d717e0a3-f14b-4593-be21-4be718b08225",
+  "a8f98a25-13d5-4d04-a32e-8e5b31933338",
+  "7bd9de7c-9b54-437d-9e62-bec1e5c5f95c",
+  "54e46e0d-b766-4d16-b384-87b6d7bfc243",
+  "825e3f1e-ca56-41e4-9cf6-5bb1e9ff71b6",
+  "2a6097eb-c9e4-4051-b345-cfc1f61893a8",
+  "5d36b4f5-3b99-49ad-8325-c097210d7297",
+  "3c2d7311-9668-4165-b0bf-3e64c92bc406",
+  "e6f9b499-ae3b-4be6-8bbb-2d7e9e89016d",
+  "745442bb-f63d-4709-bee3-f6b533e7b218",
+  "5bb48b28-b41e-4a70-9ca9-37dd4a2499d8",
+  "ffc0c585-c07c-40d7-b5f2-e5a91a8fe7a8"
  ],
  "hide": [
   "8f961d2b-f7d9-4ab6-bc96-69db0f02535f",
@@ -106,13 +117,13 @@
  ],
  "i18n": {
   "en": {
-   "headline": "Comfortable even for wide feet,\nfrom workouts to the commute in one pair",
+   "headline": "Comfortable even for wide feet,\nfrom workouts to long days on your feet in one pair",
    "pros": [
-    "Many reviewers with wide feet or high insteps say it doesn't feel tight",
-    "Reviewers say it grips on treadmills, lunges and HYROX and supports the ankle",
-    "Clean enough to keep wearing to work or on walks after a workout"
+    "Many reviewers with wide feet or high insteps say the laces let them adjust for a comfortable fit",
+    "Reviewers say it feels light and stable in lunges, squats and F45",
+    "Some say they wore it as is to work, on trips and on days standing at work, with no need to change shoes"
    ],
-   "note": "It gives a firm, grounded feel rather than a soft cushion, so it may feel hard at first. Many reviewers say the front has plenty of room and the length runs slightly long, and some with narrow feet or a loose heel or instep needed to tighten the laces. On the other hand, some with a tight instep say loosening the laces helped, and some note that the light color shows dust and dirt.",
+   "note": "It gives a firm, grounded feel rather than a soft cushion, so it may feel hard at first, and some say their usual running shoes felt better on fast-running days. Many reviewers say the front has plenty of room and the length runs long, and one exchanged for a size smaller. Those with thin feet or a loose heel tightened the laces or added an insole, and some with a tight instep say loosening the laces helped. Some also note that the light color shows dust and dirt.",
    "fit": [
     {
      "label": "Size",
@@ -145,13 +156,13 @@
    ]
   },
   "ja": {
-   "headline": "幅広の足でも楽で、\n運動から通勤まで一足で",
+   "headline": "幅広の足でも楽で、\n運動から立ち仕事の日まで一足で",
    "pros": [
-    "幅広・甲高でも圧迫されないというレビューが多いです",
-    "ランニングマシンやランジ、HYROXで滑らず足首をしっかり支えるという声があります",
-    "運動後そのまま通勤や散歩に履けるほどすっきりしています"
+    "幅広や甲高の足でも、紐で調整して楽に履けたという声が多いです",
+    "ランジやスクワット、F45などの運動で、軽くて足が安定すると感じたそうです",
+    "通勤や旅行、立ち仕事の日も履き替えずにそのまま履けたという声があります"
    ],
-   "note": "柔らかいクッションではなく、地面を感じるしっかりしたタイプなので、最初は硬く感じることがあります。つま先側に余裕があり、長さが少し余るというレビューが多く、足が細い方やかかと・甲がゆるい方は紐をもう少ししっかり締める必要があったというレビューがあります。反対に、甲が窮屈なときは紐をゆるめると楽だったというレビューや、明るい色なので汚れが目立つというレビューもあります。",
+   "note": "柔らかいクッションより、地面を感じるしっかりしたタイプなので、最初は硬く感じることがあります。速く走る日は普段のランニングシューズのほうが楽だったという声もあります。前方に余裕があって長さが余るという声が多く、サイズを1つ小さくして交換した方もいます。足が薄い方やかかとが緩い方は、紐を締めたりインソールを追加したそうです。甲が窮屈な場合は紐を緩めると楽になったという声もあります。明るい色なので、ほこりや汚れが目立つという声もあります。",
    "fit": [
     {
      "label": "サイズ",
@@ -184,13 +195,13 @@
    ]
   },
   "de": {
-   "headline": "Bequem auch bei breiten Füßen,\nvom Training bis zum Arbeitsweg in einem Paar",
+   "headline": "Bequem auch bei breiten Füßen,\nvom Training bis zu langen Tagen im Stehen in einem Paar",
    "pros": [
-    "Viele Rezensenten mit breiten Füßen oder hohem Spann sagen, dass nichts drückt",
-    "Laut Bewertungen rutscht er auf dem Laufband, bei Ausfallschritten und bei HYROX nicht und stützt den Knöchel",
-    "Schlicht genug, um ihn nach dem Training auch zur Arbeit oder beim Spazierengehen zu tragen"
+    "Laut vielen Bewertungen sitzt er auch bei breiten Füßen oder hohem Rist bequem, weil sich die Schnürung anpassen lässt",
+    "Laut Bewertungen fühlt er sich bei Ausfallschritten, Kniebeugen und F45 leicht und stabil an",
+    "Einige tragen ihn ohne Schuhwechsel zur Arbeit, auf Reisen und an Tagen im Stehen"
    ],
-   "note": "Der Schuh bietet eher einen festen Bodenkontakt als ein weiches Polster und kann sich anfangs hart anfühlen. Viele Rezensionen nennen viel Platz im Vorfuß und eine etwas lange Passform; bei schmalen Füßen oder lockerer Ferse bzw. losem Spann musste die Schnürung fester gezogen werden. Bei einem engen Spann half es dagegen, die Schnürung zu lockern, und einige erwähnen, dass man Staub und Schmutz auf der hellen Farbe sieht.",
+   "note": "Er fühlt sich eher fest und bodennah an als weich gepolstert, deshalb kann er anfangs hart wirken. Einige sagen, dass ihre gewohnten Laufschuhe an Tagen mit schnellem Laufen bequemer waren. Viele sagen, dass vorne viel Platz ist und die Länge groß ausfällt; eine Person hat auf eine Nummer kleiner umgetauscht. Wer schmale Füße oder eine lockere Ferse hat, hat die Schnürung enger gezogen oder eine Einlegesohle ergänzt, und bei engem Rist half es, die Schnürung zu lockern. Einige merken außerdem an, dass man Staub und Schmutz auf der hellen Farbe sieht.",
    "fit": [
     {
      "label": "Größe",
@@ -223,13 +234,13 @@
    ]
   },
   "fr": {
-   "headline": "Confortable même pour les pieds larges,\nde l'entraînement au trajet du matin en une seule paire",
+   "headline": "Confortable même pour les pieds larges,\nde l'entraînement aux longues journées debout en une seule paire",
    "pros": [
-    "Beaucoup d'avis de personnes aux pieds larges ou au cou-de-pied haut disent qu'elle ne serre pas",
-    "Selon les avis, elle accroche sur tapis de course, en fentes et en HYROX, et maintient bien la cheville",
-    "Assez sobre pour la garder au travail ou en balade après l'entraînement"
+    "Selon de nombreux avis, elle reste confortable avec un pied large ou un cou-de-pied haut, grâce aux lacets réglables",
+    "Selon les avis, elle paraît légère et stable en fentes, en squats et en F45",
+    "Certains la portent telle quelle au travail, en voyage et les jours passés debout, sans changer de chaussures"
    ],
-   "note": "Elle offre un maintien ferme avec un vrai ressenti du sol plutôt qu'un amorti moelleux, et peut sembler dure au début. De nombreux avis mentionnent beaucoup de place à l'avant et une longueur légèrement généreuse ; avec un pied fin ou un talon ou un cou-de-pied un peu lâche, il a fallu serrer davantage les lacets. À l'inverse, quand le cou-de-pied est serré, desserrer les lacets a aidé, et certains notent que la couleur claire laisse voir la poussière et les salissures.",
+   "note": "Elle offre une sensation ferme, proche du sol, plutôt qu'un amorti mou ; elle peut donc paraître dure au début, et certains disent que leurs chaussures de running habituelles étaient plus confortables les jours de course rapide. Beaucoup disent que l'avant est spacieux et que la longueur est grande ; une personne l'a échangée contre une pointure en dessous. Avec un pied fin ou un talon qui flotte, certains ont serré les lacets ou ajouté une semelle, et en cas de cou-de-pied serré, desserrer les lacets a aidé. Certains notent aussi que la couleur claire laisse voir la poussière et la saleté.",
    "fit": [
     {
      "label": "Pointure",
@@ -262,13 +273,13 @@
    ]
   },
   "es": {
-   "headline": "Cómoda incluso con pie ancho,\ndel entrenamiento al trabajo con un solo par",
+   "headline": "Cómoda incluso con pie ancho,\ndel entrenamiento a los días de trabajo de pie con un solo par",
    "pros": [
-    "Muchas personas con pie ancho o empeine alto dicen que no les aprieta",
-    "Según las reseñas, no resbala en la cinta, en zancadas ni en HYROX y sujeta bien el tobillo",
-    "Lo bastante limpia para seguir usándola en el trabajo o de paseo después de entrenar"
+    "Según muchas reseñas, es cómoda con pie ancho o empeine alto, porque los cordones se ajustan",
+    "Según las reseñas, se siente ligera y estable en zancadas, sentadillas y F45",
+    "Algunos la llevan tal cual al trabajo, de viaje y en días de pie, sin cambiarse de zapatillas"
    ],
-   "note": "Ofrece una sensación firme y de contacto con el suelo en lugar de un acolchado blando, así que al principio puede parecer dura. Muchas reseñas dicen que hay mucho espacio en la parte delantera y que el largo sobra un poco; quien tiene el pie fino o el talón o empeine holgado tuvo que apretar más los cordones. En cambio, si el empeine queda justo, aflojar los cordones ayudó, y algunos comentan que el color claro deja ver el polvo y la suciedad.",
+   "note": "Da una sensación firme y cercana al suelo, no de amortiguación blanda, así que al principio puede notarse dura, y algunos dicen que sus zapatillas de correr habituales eran más cómodas los días de carrera rápida. Muchas reseñas dicen que delante hay mucho espacio y que la longitud queda larga; una persona la cambió por una talla menos. Quien tiene el pie delgado o el talón holgado apretó los cordones o añadió una plantilla, y con el empeine apretado ayudó aflojar los cordones. Algunos también señalan que el color claro deja ver el polvo y la suciedad.",
    "fit": [
     {
      "label": "Talla",
@@ -301,13 +312,13 @@
    ]
   },
   "it": {
-   "headline": "Comoda anche con la pianta larga,\ndall'allenamento al tragitto per il lavoro con un solo paio",
+   "headline": "Comoda anche con la pianta larga,\ndall'allenamento alle giornate in piedi con un solo paio",
    "pros": [
-    "Molti recensori con pianta larga o collo del piede alto dicono che non stringe",
-    "Secondo le recensioni non scivola su tapis roulant, affondi e HYROX e sostiene la caviglia",
-    "Abbastanza pulita da indossarla anche al lavoro o a passeggio dopo l'allenamento"
+    "Secondo molte recensioni è comoda anche con piede largo o collo del piede alto, grazie ai lacci regolabili",
+    "Secondo le recensioni è leggera e stabile negli affondi, negli squat e nel F45",
+    "Alcuni la indossano così com'è al lavoro, in viaggio e nei giorni in piedi, senza cambiare scarpe"
    ],
-   "note": "Dà una sensazione ferma e a contatto col suolo, più che un'ammortizzazione morbida, quindi all'inizio può sembrare dura. Molte recensioni parlano di tanto spazio nella parte anteriore e di una lunghezza leggermente abbondante; chi ha il piede sottile o il tallone o il collo del piede morbido ha dovuto stringere di più i lacci. Al contrario, se il collo del piede è stretto, allentare i lacci ha aiutato, e alcuni notano che il colore chiaro lascia vedere polvere e sporco.",
+   "note": "Dà una sensazione ferma e vicina al suolo, non un'ammortizzazione morbida, quindi all'inizio può sembrare dura, e alcuni dicono che le loro scarpe da corsa abituali erano più comode nei giorni di corsa veloce. Molte recensioni dicono che davanti c'è molto spazio e che la lunghezza risulta abbondante; una persona l'ha cambiata con una misura in meno. Chi ha il piede sottile o il tallone largo ha stretto i lacci o aggiunto una soletta, e con il collo del piede stretto ha aiutato allentare i lacci. Alcuni notano anche che il colore chiaro lascia vedere polvere e sporco.",
    "fit": [
     {
      "label": "Taglia",
@@ -340,13 +351,13 @@
    ]
   },
   "nl": {
-   "headline": "Comfortabel, ook voor brede voeten,\nvan training tot woon-werkverkeer in één paar",
+   "headline": "Comfortabel, ook voor brede voeten,\nvan training tot lange dagen op de been in één paar",
    "pros": [
-    "Veel reviewers met brede voeten of een hoge wreef zeggen dat hij niet knelt",
-    "Volgens reviews glijdt hij niet weg op de loopband, bij lunges en bij HYROX en ondersteunt hij de enkel",
-    "Strak genoeg om na het sporten ook naar je werk of tijdens een wandeling te dragen"
+    "Volgens veel reviews zit hij ook comfortabel bij brede voeten of een hoge wreef, omdat je de veters kunt aanpassen",
+    "Volgens reviews voelt hij licht en stabiel bij lunges, squats en F45",
+    "Sommigen dragen hem zo naar het werk, op reis en op dagen op de been, zonder van schoenen te wisselen"
    ],
-   "note": "Hij geeft een stevig, vloerbewust gevoel in plaats van zachte demping, dus in het begin kan hij hard aanvoelen. Veel reviews noemen veel ruimte voorin en een iets ruime lengte; wie smalle voeten heeft of een los hielstuk of een losse wreef, moest de veters strakker trekken. Aan de andere kant hielp het losser maken van de veters bij een strakke wreef, en sommigen merken op dat de lichte kleur stof en vuil laat zien.",
+   "note": "Hij voelt stevig en dicht bij de grond, niet zacht gedempt, dus in het begin kan hij hard aanvoelen, en sommigen zeggen dat hun gewone hardloopschoenen op dagen met snel lopen comfortabeler waren. Veel reviews zeggen dat er voor veel ruimte is en dat de lengte ruim uitvalt; één persoon ruilde voor een maat kleiner. Wie smalle voeten of een losse hiel heeft, trok de veters strakker of voegde een binnenzool toe, en bij een strakke wreef hielp het de veters losser te maken. Sommigen merken ook op dat de lichte kleur stof en vuil laat zien.",
    "fit": [
     {
      "label": "Maat",
@@ -379,13 +390,13 @@
    ]
   },
   "pt-PT": {
-   "headline": "Confortável mesmo para pés largos,\ndo treino ao caminho para o trabalho com um só par",
+   "headline": "Confortável mesmo para pés largos,\ndo treino aos dias de trabalho em pé com um só par",
    "pros": [
-    "Muitas pessoas com pé largo ou peito do pé alto dizem que não aperta",
-    "Segundo as avaliações, não escorrega na passadeira, nas lunges nem no HYROX e segura bem o tornozelo",
-    "Discreta o suficiente para continuar a usar no trabalho ou em passeios depois do treino"
+    "Segundo muitas avaliações, é confortável com pé largo ou peito do pé alto, graças aos atacadores ajustáveis",
+    "Segundo as avaliações, sente-se leve e estável em lunges, agachamentos e F45",
+    "Alguns usam-no tal como está no trabalho, em viagem e em dias em pé, sem mudar de sapatilhas"
    ],
-   "note": "Oferece uma sensação firme, de contacto com o chão, em vez de uma amortização macia, pelo que pode parecer duro no início. Muitas avaliações referem bastante espaço à frente e um comprimento ligeiramente folgado; quem tem o pé fino ou o calcanhar ou o peito do pé folgado precisou de apertar mais os atacadores. Por outro lado, quando o peito do pé fica apertado, desapertar os atacadores ajudou, e alguns notam que a cor clara deixa ver o pó e a sujidade.",
+   "note": "Dá uma sensação firme e junto ao chão, e não de amortecimento macio, por isso pode parecer duro ao início, e alguns dizem que as sapatilhas de corrida habituais eram mais confortáveis nos dias de corrida rápida. Muitas avaliações dizem que à frente há bastante espaço e que o comprimento fica folgado; uma pessoa trocou por um tamanho abaixo. Quem tem o pé fino ou o calcanhar folgado apertou os atacadores ou acrescentou uma palmilha, e com o peito do pé apertado ajudou desapertar os atacadores. Alguns notam também que a cor clara deixa ver o pó e a sujidade.",
    "fit": [
     {
      "label": "Tamanho",
@@ -418,13 +429,13 @@
    ]
   },
   "fi": {
-   "headline": "Mukava leveällekin jalalle,\ntreeneistä työmatkalle yhdellä parilla",
+   "headline": "Mukava leveällekin jalalle,\ntreeneistä seisomatyöpäiviin yhdellä parilla",
    "pros": [
-    "Monet arvostelijat, joilla on leveä jalka tai korkea jalkapöytä, kertovat, ettei kenkä purista",
-    "Arvostelujen mukaan kenkä ei luista juoksumatolla, askelkyykyissä eikä HYROXissa ja tukee nilkkaa",
-    "Tarpeeksi siisti käytettäväksi treenin jälkeen myös töissä tai kävelyllä"
+    "Monen arvostelun mukaan kenkä on mukava leveällä jalalla tai korkealla jalan päällä, kun nauhoilla voi säätää istuvuutta",
+    "Arvostelujen mukaan kenkä tuntuu kevyeltä ja vakaalta askelkyykyissä, kyykyissä ja F45:ssä",
+    "Jotkut käyttävät sitä sellaisenaan töissä, matkalla ja seisomapäivinä vaihtamatta kenkiä"
    ],
-   "note": "Se tuntuu napakalta ja maata tuntuvalta, ei pehmeän pehmusteen kaltaiselta, joten aluksi se voi tuntua kovalta. Monessa arvostelussa mainitaan runsaasti tilaa edessä ja hieman väljä pituus; kapeajalkaisen tai löysän kantapään tai jalan päällisen kohdalla nauhoja piti kiristää enemmän. Toisaalta jos jalan päällinen tuntui kireältä, nauhojen löysäys auttoi, ja jotkut huomauttavat, että vaalea väri näyttää pölyn ja lian.",
+   "note": "Kenkä tuntuu tukevalta ja maan läheiseltä eikä pehmeästi joustavalta, joten se voi tuntua aluksi kovalta, ja jotkut kertovat tavallisten juoksukenkiensä olleen mukavammat nopean juoksun päivinä. Monen arvostelun mukaan edessä on runsaasti tilaa ja pituus tuntuu isolta; yksi vaihtoi kokoa pienemmäksi. Ohutjalkaiset tai löysää kantaa kokeneet kiristivät nauhoja tai lisäsivät pohjallisen, ja kireällä jalan päällä nauhojen löysääminen auttoi. Jotkut huomauttavat myös, että vaalea väri näyttää pölyn ja lian.",
    "fit": [
     {
      "label": "Koko",
@@ -460,40 +471,40 @@
  "themes": [
   {
    "key": "HYBRID",
-   "pct": 45,
-   "count": 205,
-   "of": 459,
+   "pct": 38,
+   "count": 325,
+   "of": 860,
    "base": "all"
   },
   {
    "key": "STYLE",
-   "pct": 28,
-   "count": 129,
-   "of": 459,
+   "pct": 30,
+   "count": 259,
+   "of": 860,
    "base": "all"
   },
   {
    "key": "BOUNCE",
-   "pct": 28,
-   "count": 128,
-   "of": 459,
+   "pct": 24,
+   "count": 205,
+   "of": 860,
    "base": "all"
   },
   {
    "key": "FIT",
    "pct": 18,
-   "count": 83,
-   "of": 459,
+   "count": 155,
+   "of": 860,
    "base": "all"
   },
   {
    "key": "GRIP",
-   "pct": 9,
-   "count": 19,
-   "of": 205,
+   "pct": 8,
+   "count": 25,
+   "of": 325,
    "base": "HYBRID"
   }
  ],
- "themes_base": 459,
- "themes_at": "2026-11-24"
+ "themes_base": 860,
+ "themes_at": "2026-12-13"
 }
