@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-11-22",
- "based_on": 419,
+ "generated_at": "2026-12-07",
+ "based_on": 700,
  "made_by": "AI 주간 자동 (Claude) · 사장님 승인 전",
  "headline": "발볼이 넓어도 편하고,\n러닝과 근력운동 모두 안정적이에요",
  "pros": [
@@ -102,7 +102,13 @@
   "c8bf0f81-be49-4a3d-a97f-4023fea36a5e",
   "3f7331fe-a616-4684-a5f8-c8c7c74b3216",
   "62378a58-ea18-4a94-8041-ea9439b73044",
-  "9ff3392b-354f-4dc9-bfe9-0a8e4b5aba08"
+  "9ff3392b-354f-4dc9-bfe9-0a8e4b5aba08",
+  "acb49f93-f546-46ce-b717-ebffa7bab05b",
+  "bb621c5c-ef86-4235-9ef9-2e6d72a19fe6",
+  "6a4ab928-30fa-412a-99f6-441a8e462857",
+  "a303d331-d392-44e1-b09e-c610e5a351ff",
+  "ef594d0b-ca3b-423a-89a5-efd9b7c72971",
+  "41364783-9b2d-453e-83bc-46ce2cf0c03e"
  ],
  "hide": [
   "8f961d2b-f7d9-4ab6-bc96-69db0f02535f",
@@ -464,40 +470,40 @@
  "themes": [
   {
    "key": "HYBRID",
-   "pct": 45,
-   "count": 205,
-   "of": 459,
+   "pct": 41,
+   "count": 285,
+   "of": 700,
    "base": "all"
   },
   {
    "key": "STYLE",
-   "pct": 28,
-   "count": 129,
-   "of": 459,
+   "pct": 33,
+   "count": 232,
+   "of": 700,
    "base": "all"
   },
   {
    "key": "BOUNCE",
-   "pct": 28,
-   "count": 128,
-   "of": 459,
+   "pct": 26,
+   "count": 185,
+   "of": 700,
    "base": "all"
   },
   {
    "key": "FIT",
-   "pct": 18,
-   "count": 83,
-   "of": 459,
+   "pct": 19,
+   "count": 132,
+   "of": 700,
    "base": "all"
   },
   {
    "key": "GRIP",
-   "pct": 9,
-   "count": 19,
-   "of": 205,
+   "pct": 8,
+   "count": 22,
+   "of": 285,
    "base": "HYBRID"
   }
  ],
- "themes_base": 459,
- "themes_at": "2026-11-24"
+ "themes_base": 700,
+ "themes_at": "2026-12-06"
 }
