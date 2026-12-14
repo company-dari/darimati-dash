@@ -1,0 +1,13 @@
+name: 이니셜 각인 새는지 점검 (궁금→해제·빈칸·정상·미국)
+on:
+  workflow_dispatch:
+    inputs:
+      handle: { description: '상품 핸들', required: false, default: 'vt-001-hybrid-elite-traning-shoes' }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -s playwright@1 >/dev/null 2>&1 && npx -y playwright install --with-deps chromium >/dev/null 2>&1
+      - run: node tools/ia-leak.mjs "${{ inputs.handle }}"
