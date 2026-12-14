@@ -5,7 +5,7 @@ const H=process.argv[2]||'vt-001-hybrid-elite-traning-shoes';
 const b=await launch();const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await c.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,80)));
 await p.goto(BASE+'/products/'+H,{waitUntil:'load',timeout:60000});await p.waitForTimeout(3000);
-console.log('⓪모습',JSON.stringify(await p.evaluate(()=>{const q=s=>{const e=document.querySelector('.dm-ia '+s);return e?e.textContent.trim():null};return{b3:!!document.querySelector('.dm-ia--b3'),was:q('.dm-ia__was'),pill:q('.dm-ia__pill'),title:q('.dm-ia__t'),sub:q('.dm-ia__s'),eta:q('.dm-ia__eta'),fbq:typeof fbq}})));
+console.log('⓪모습',JSON.stringify(await p.evaluate(()=>{const q=s=>{const e=document.querySelector('.dm-ia '+s);return e?e.textContent.trim():null};return{b3:!!document.querySelector('.dm-ia--b3'),was:q('.dm-ia__was'),now:q('.dm-ia__now'),pillGone:!document.querySelector('.dm-ia__pill'),title:q('.dm-ia__t'),sub:q('.dm-ia__s'),eta:q('.dm-ia__eta'),fbq:typeof fbq}})));
 const box=p.locator('product-form-component .dm-ia').first();
 const cart=async()=>{const j=await p.evaluate(()=>fetch('/cart.js').then(r=>r.ok?r.json():{status:r.status}));return j.items?j.items.map(i=>({h:i.handle,price:i.final_line_price/1,props:i.properties})):j;};
 const clear=()=>p.evaluate(()=>fetch('/cart/clear.js',{method:'POST'}));
