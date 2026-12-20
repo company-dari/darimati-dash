@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-21",
   "result": "반영 요청",
-  "reviews": {"br-001-sand-beige": 860, "br-001-oyster-grey": 860},
-  "usage_warn": "후기가 419 → 860개로 2배 넘게 늘었음 (분석 규모 점검)"
+  "reviews": {"br-001-sand-beige": 940, "br-001-oyster-grey": 940},
+  "usage_warn": "후기가 419 → 940개로 2배 넘게 늘었음 (분석 규모 점검)"
 }
