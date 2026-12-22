@@ -1,0 +1,40 @@
+name: 해외 화면 지킴이
+# 2026-12-23 지운님 「감시 켜」 — 미국·일본·독일 화면에 원화만 보이거나 번역이 빠진 곳을 찾는다
+# 매일 1번(라이브) · 올리기 전(preview_theme_id 를 넣어 실행, 문제가 있으면 실패, 알림 없음)
+# 알림 = 새 문제가 생긴 날만 슬랙 1번. 이미 알린 문제는 다시 안 알린다(기억 = 이슈 「해외 화면 지킴이」 본문)
+on:
+  schedule:
+    - cron: '20 1 * * *'   # 10:20 KST (깃허브 사정으로 몇 시간 늦을 수 있음)
+  workflow_dispatch:
+    inputs:
+      preview_theme_id:
+        description: 미리보기 테마 번호(비우면 라이브)
+        required: false
+        default: ''
+permissions:
+  contents: read
+  issues: write
+concurrency: overseas-guard
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -s playwright@1 >/dev/null 2>&1 && npx -y playwright install --with-deps chromium >/dev/null 2>&1; sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - run: node tools/overseas-guard.mjs
+        env:
+          PV: ${{ inputs.preview_theme_id }}
+      - name: 새 문제만 알리기
+        if: always() && !inputs.preview_theme_id
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOOK: ${{ secrets.SLACK_WEBHOOK }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 .github/scripts/overseas_guard_notify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overseas-guard
+          path: out/
+          retention-days: 7

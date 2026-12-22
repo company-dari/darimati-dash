@@ -1,0 +1,51 @@
+// 해외 화면 지킴이 (2026-12-23 지운님 「다 해」)
+// 미국·일본·독일 손님 화면에서 ① 원화만 보이는 가격 ② 번역 안 된 한국어 ③ 가로 넘침·코드 오류를 찾는다. 한국은 원화 그대로인지.
+// 라이브 올리기 전: PV=<미리보기 테마> 로 실행 → 문제가 있으면 실패(exit 1). 매일: 라이브로 실행
+// 결과 = out/result.json {problems:[{key,text}]} — key 가 같으면 같은 문제로 본다
+import {chromium} from 'playwright';import fs from 'fs';fs.mkdirSync('out',{recursive:true});
+const PV=process.env.PV||'',O='https://www.darimati.us',b=await chromium.launch(),problems=[],failed=[];
+const P=['','/products/vt-001-hybrid-elite-traning-shoes','/products/br-001-oyster-grey','/products/br-001-sand-beige','/products/br-001-core-black-new-color'];
+const C=[['US','/en','$'],['JP','/ja','¥'],['DE','/de','€'],['KR','','₩']];
+const add=(key,text)=>{problems.push({key,text});console.log('❌',text)};
+async function look([cc,lang,sym],path,w){
+  const name=`${cc} ${path.replace('/products/','')||'홈'} ${w}`;
+  const c=await b.newContext({viewport:{width:w,height:900},locale:cc==='KR'?'ko-KR':'en-US'});
+  try{
+    await c.addCookies([{name:'localization',value:cc,domain:'www.darimati.us',path:'/'}]);
+    await c.route(/facebook\.(net|com)|google-analytics|googletagmanager|clarity\.ms|klaviyo/,r=>r.abort());
+    const g=await c.newPage();
+    const r=await g.goto(O+(lang+path||'/')+(PV?'?preview_theme_id='+PV:''),{waitUntil:'domcontentloaded',timeout:30000});
+    await g.waitForTimeout(2500);
+    const s=await g.evaluate(()=>{
+      const vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+      const ko=[],won=[],w=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT);let n;
+      while(n=w.nextNode()){
+        const e=n.parentElement,t=n.nodeValue.trim();
+        if(!t||e.closest('script,style,template,noscript,dialog,#dmus')||!vis(e))continue;
+        // 후기 본문은 손님이 쓴 말이라 따로 본다(번역 앱이 늦게 바꾼다)
+        if(/[가-힣]/.test(t)&&!e.closest('.jdgm-widget,[class*="jm-"],[class*="jdgm"],.dmc-rv,.dm-rv,#dmc-review'))ko.push(t.slice(0,40));
+        if(/₩\s?\d/.test(t)&&!/KRW|charged|決済|請求|berechnet|abgerechnet/i.test(e.closest('small,p,div')?.innerText||t))won.push(t.slice(0,40));
+      }
+      return{cc:Shopify.country,th:Shopify.theme.id,ko:[...new Set(ko)],won:[...new Set(won)],text:(document.querySelector('main')||document.body).innerText,over:document.documentElement.scrollWidth-innerWidth};
+    });
+    if(r.status()!==200||s.cc!==cc){failed.push(name);console.log('⚠️ 못 봄',name,r.status(),s.cc);return}
+    const k=`${cc}|${path||'home'}|`;
+    if(cc!=='KR'){
+      if(s.ko.length)add(k+'ko',`${name}: 번역 안 된 한국어 ${s.ko.length}곳 — ${s.ko.slice(0,3).join(' / ')}`);
+      if(s.won.length)add(k+'won',`${name}: 원화로만 보이는 가격 — ${s.won.slice(0,3).join(' / ')}`);
+    }
+    if(!s.text.includes(sym))add(k+'sym',`${name}: ${sym} 가격이 하나도 안 보임`);
+    if(s.over>1)add(k+'over',`${name}: 화면이 가로로 ${s.over}px 넘침`);
+    if(/Liquid (syntax )?error|Translation missing/i.test(s.text))add(k+'err',`${name}: 코드 오류 글자가 보임`);
+    if(!path&&cc==='US')await g.screenshot({path:`out/home-us-${w}.png`,fullPage:true});
+    console.log('·',name,'테마',s.th);
+  }catch(e){failed.push(name);console.log('⚠️ 못 봄',name,String(e).slice(0,120))}finally{await c.close()}
+}
+const jobs=[];for(const c of C)for(const p of P)jobs.push([c,p,390]);for(const c of C)jobs.push([c,'',1440]);
+// 한꺼번에 많이 열면 막히므로 4개씩
+await Promise.all([0,1,2,3].map(async()=>{let j;while(j=jobs.shift())await look(...j)}));
+const u=[...new Map(problems.map(x=>[x.key,x])).values()];
+fs.writeFileSync('out/result.json',JSON.stringify({at:new Date().toISOString(),theme:PV||'live',problems:u,failed},null,1));
+console.log('문제',u.length,'· 못 본 화면',failed.length);await b.close();
+// 못 본 화면이 있으면 「이상 없음」이라고 하지 않는다
+if(PV&&(u.length||failed.length))process.exit(1);
