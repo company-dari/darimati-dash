@@ -7,6 +7,10 @@ on:
         description: 미리보기 테마 번호(비우면 라이브)
         required: false
         default: ''
+      fb:
+        description: 1 이면 메타 픽셀 전송만 확인(시험 Lead 1건이 실제로 나감)
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -19,6 +23,7 @@ jobs:
       - run: node tools/us-engrave-check.mjs
         env:
           PV: ${{ inputs.preview_theme_id }}
+          FB: ${{ inputs.fb }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
