@@ -1,0 +1,8 @@
+// 미국 VT-001 후기에 남은 한국어 찾기(읽기만)
+import {chromium} from 'playwright';import fs from 'fs';fs.mkdirSync('out',{recursive:true});
+const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},locale:'en-US'});await c.addCookies([{name:'localization',value:'US',domain:'www.darimati.us',path:'/'}]);await c.route(/facebook\.(net|com)|google-analytics|klaviyo/,r=>r.abort());const g=await c.newPage();
+g.on('response',r=>{if(/review|jdgm|judge/i.test(r.url())&&/json|api|\.js/.test(r.url()))console.log('요청',r.status(),r.url().slice(0,150))});
+await g.goto('https://www.darimati.us/en/products/vt-001-hybrid-elite-traning-shoes',{waitUntil:'domcontentloaded'});await g.addStyleTag({content:'#dmus{display:none!important}'});
+const H=await g.evaluate(()=>document.documentElement.scrollHeight);for(let y=0;y<H;y+=1200){await g.evaluate(v=>scrollTo(0,v),y);await g.waitForTimeout(250)}await g.waitForTimeout(4000);
+const L=await g.evaluate(()=>{const o=[],w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const e=n.parentElement;if(!/[가-힣]/.test(n.data)||!e||/SCRIPT|STYLE|NOSCRIPT/.test(e.tagName)||!e.getClientRects().length)continue;const s=e.closest('[id^=shopify-section]');o.push([s?s.id.slice(-45):'',e.className?.toString().slice(0,50),Math.round(e.getBoundingClientRect().top+scrollY),n.data.trim().slice(0,70)])}return o});console.log('보이는 한글',L.length);L.slice(0,50).forEach(x=>console.log(x.join(' | ')));
+if(L.length){await g.evaluate(y=>scrollTo(0,y-300),L[0][2]);await g.waitForTimeout(800);await g.screenshot({path:'out/ko.png'})}await b.close();
