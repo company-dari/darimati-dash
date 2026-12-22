@@ -1,0 +1,27 @@
+name: 미국 각인 팝업 점검 (팝업·담기·결제창 금액, 주문 안 함)
+# 2026-12-22 — 맥에서는 429 라 깃허브(미국 서버)에서. 실제 미국 접속 판정까지 확인
+on:
+  workflow_dispatch:
+    inputs:
+      preview_theme_id:
+        description: 미리보기 테마 번호(비우면 라이브)
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -s playwright@1 >/dev/null 2>&1 && npx -y playwright install --with-deps chromium >/dev/null 2>&1; sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - run: node tools/us-engrave-check.mjs
+        env:
+          PV: ${{ inputs.preview_theme_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-engrave
+          path: out/
+          retention-days: 7
