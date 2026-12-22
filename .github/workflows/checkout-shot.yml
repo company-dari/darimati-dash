@@ -6,21 +6,29 @@ on:
 jobs:
   shot:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    container: mcr.microsoft.com/playwright:v1.55.0-noble
+    timeout-minutes: 4
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { e: cr, b: chromium, c: TW, p: br-001-polaris-tw }
-          - { e: wk, b: webkit, c: TW, p: br-001-polaris-tw }
-          - { e: cr, b: chromium, c: US, p: br-001-oyster-grey }
-          - { e: cr, b: chromium, c: KR, p: br-001-oyster-grey }
+          - { e: chromium, c: "US,TW,JP", s: 390x844, p: br-001-oyster-grey, i: 0 }
+          - { e: chromium, c: "HK,SG,MY", s: 390x844, p: br-001-oyster-grey, i: 1 }
+          - { e: chromium, c: "TH,AU,NZ", s: 390x844, p: br-001-oyster-grey, i: 2 }
+          - { e: chromium, c: "CA,GB,DE", s: 390x844, p: br-001-oyster-grey, i: 3 }
+          - { e: chromium, c: "FR,ES,IT", s: 390x844, p: br-001-oyster-grey, i: 4 }
+          - { e: chromium, c: "NL,BE,AT", s: 390x844, p: br-001-oyster-grey, i: 5 }
+          - { e: chromium, c: "CH,IE,PT", s: 390x844, p: br-001-oyster-grey, i: 6 }
+          - { e: chromium, c: "FI,SE,NO", s: 390x844, p: br-001-oyster-grey, i: 7 }
+          - { e: chromium, c: "DK,PL,CZ", s: 390x844, p: br-001-oyster-grey, i: 8 }
+          - { e: chromium, c: "AE,IL,KR", s: 390x844, p: br-001-oyster-grey, i: 9 }
+          - { e: webkit, c: "US,TW,KR", s: 390x664, p: br-001-oyster-grey, i: 10 }
+          - { e: webkit, c: "TW", s: 390x844, p: br-001-polaris-tw, i: 11 }
+          - { e: chromium, c: "TW,US", s: 360x640, p: br-001-polaris-tw, i: 12 }
+          - { e: chromium, c: "TW,US", s: 412x915, p: br-001-polaris-tw, i: 13 }
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps ${{ matrix.b }} >/dev/null 2>&1
-          sudo apt-get install -y fonts-noto-cjk >/dev/null 2>&1
-          node .github/scripts/cart_button_tmp.cjs ${{ matrix.e }} ${{ matrix.c }} ${{ matrix.p }}
+      - run: npm i playwright@1.55.0 >/dev/null 2>&1; HOME=/root node .github/scripts/cart_live.cjs ${{ matrix.e }} "${{ matrix.c }}" ${{ matrix.s }} ${{ matrix.p }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "s-${{ matrix.e }}-${{ matrix.c }}", path: ".github/scripts/*.png" }
+        with: { name: "l-${{ matrix.i }}", path: "*.png" }
