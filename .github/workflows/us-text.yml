@@ -1,0 +1,32 @@
+name: 미국 각인 글자 측정 점검
+# 2026-12-22 — 맥에서는 429 라 깃허브(미국 서버)에서. 실제 미국 접속 판정까지 확인
+on:
+  workflow_dispatch:
+    inputs:
+      preview_theme_id:
+        description: 미리보기 테마 번호(비우면 라이브)
+        required: false
+        default: ''
+      fb:
+        description: 1 이면 메타 픽셀 전송만 확인(시험 Lead 1건이 실제로 나감)
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -s playwright@1 >/dev/null 2>&1 && npx -y playwright install --with-deps chromium >/dev/null 2>&1; sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - run: node tools/us-text.mjs
+        env:
+          PV: ${{ inputs.preview_theme_id }}
+          FB: ${{ inputs.fb }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-text
+          path: out/
+          retention-days: 7
