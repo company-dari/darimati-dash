@@ -16,7 +16,7 @@ concurrency: overseas-guard
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save --silent playwright-core@1   # 브라우저는 깃허브에 깔린 크롬을 쓴다(설치가 멈춘 적 있음 12/23)

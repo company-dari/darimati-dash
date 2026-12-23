@@ -10,7 +10,8 @@ const E='€',D='$';
 const C=[['US','/en',D],['JP','/ja','¥'],['DE','/de',E],['FR','/fr',E],['ES','/es',E],['IT','/it',E],['NL','/nl',E],['FI','/fi',E],['PT','/pt',E],['AT','/de',E],['BE','/fr',E],['IE','/en',E],['TH','/th',D],
 ...['GB','CA','AU','SG','HK','TW','NZ','MY','AE','IL','CH','SE','NO','DK','PL','CZ'].map(c=>[c,'/en',D]),['KR','','₩']];
 const add=(key,text)=>{problems.push({key,text});console.log('❌',text)};
-async function look([cc,lang,sym],path,w){
+const later=[];let rest=0; // 막히면(429 등) 1분 쉬고, 그 화면은 맨 끝에 한 번만 다시 본다
+async function look([cc,lang,sym],path,w,again){
   const name=`${cc} ${path.replace('/products/','')||'홈'} ${w}`;
   const c=await b.newContext({viewport:{width:w,height:900},locale:cc==='KR'?'ko-KR':'en-US'});
   try{
@@ -18,6 +19,11 @@ async function look([cc,lang,sym],path,w){
     await c.route(/facebook\.(net|com)|google-analytics|googletagmanager|clarity\.ms|klaviyo/,r=>r.abort());
     const g=await c.newPage();
     const r=await g.goto(O+(lang+path||'/')+(PV?'?preview_theme_id='+PV:''),{waitUntil:'domcontentloaded',timeout:30000});
+    if(r.status()!==200){
+      console.log('… 막힘',name,r.status());rest=Date.now()+60000;
+      if(again)failed.push(name);else later.push([[cc,lang,sym],path,w,true]);
+      return;
+    }
     await g.waitForTimeout(2500);
     const s=await g.evaluate(()=>{
       const vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
@@ -47,8 +53,10 @@ async function look([cc,lang,sym],path,w){
 // 미국·일본·독일·한국 = 5화면(+미국 홈 PC), 나머지 = 홈·VT·BR 그레이 3화면
 const jobs=[];for(const c of C)for(const p of ['US','JP','DE','KR'].includes(c[0])?P:P.slice(0,3))jobs.push([c,p,390]);jobs.push([C[0],'',1440]);
 const total=jobs.length,t0=Date.now();
-// 한꺼번에 많이 열면 막히므로 4개씩
-await Promise.all([0,1,2,3].map(async()=>{let j;while(j=jobs.shift())await look(...j)}));
+// 한꺼번에 많이 열면 막힌다(12/23 4개씩 열자 99개 중 27개 못 봄) → 2개씩, 사이에 쉬기
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+const go=q=>Promise.all([0,1].map(async()=>{let j;while(j=q.shift()){while(Date.now()<rest)await nap(1000);await look(...j);await nap(1500)}}));
+await go(jobs);const n2=later.length;await go(later.splice(0));if(n2)console.log('다시 본 화면',n2);
 const u=[...new Map(problems.map(x=>[x.key,x])).values()];
 fs.writeFileSync('out/result.json',JSON.stringify({at:new Date().toISOString(),theme:PV||'live',problems:u,failed},null,1));
 console.log('화면',total,'개 ·',Math.round((Date.now()-t0)/1000)+'초 · 문제',u.length,'· 못 본 화면',failed.length);await b.close();
