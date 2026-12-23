@@ -1,5 +1,5 @@
 name: 해외 화면 지킴이
-# 2026-12-23 지운님 「감시 켜」 — 미국·일본·독일 화면에 원화만 보이거나 번역이 빠진 곳을 찾는다
+# 2026-12-23 지운님 「감시 켜」 — 판매 중인 해외 29개국 화면에 원화만 보이거나 번역이 빠진 곳을 찾는다
 # 매일 점검은 슬랙 d1 이 맡기로 함(12/23 지운님) → 예약 없음, 수동 실행만 · 올리기 전(preview_theme_id 를 넣어 실행, 문제가 있으면 실패, 알림 없음)
 # 알림 = 새 문제가 생긴 날만 슬랙 1번. 이미 알린 문제는 다시 안 알린다(기억 = 이슈 「해외 화면 지킴이」 본문)
 on:
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: npm i -s playwright@1 >/dev/null 2>&1 && npx -y playwright install --with-deps chromium >/dev/null 2>&1; sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - run: npm i --no-save --silent playwright-core@1   # 브라우저는 깃허브에 깔린 크롬을 쓴다(설치가 멈춘 적 있음 12/23)
       - run: node tools/overseas-guard.mjs
         env:
           PV: ${{ inputs.preview_theme_id }}
