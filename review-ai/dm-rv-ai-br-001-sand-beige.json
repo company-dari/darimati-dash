@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated_at": "2026-11-22",
- "based_on": 419,
+ "generated_at": "2026-12-07",
+ "based_on": 700,
  "made_by": "AI 주간 자동 (Claude) · 사장님 승인 전",
  "headline": "발볼이 넓어도 편하고,\n운동부터 출근길까지 한 켤레로",
  "pros": [
@@ -98,7 +98,14 @@
   "48da807f-56c8-43f2-befb-7a6cab4f9c6b",
   "413728ec-9971-44ae-9cbe-ceaf327d2782",
   "74fcef19-a318-4b08-9f97-4249c900612a",
-  "d717e0a3-f14b-4593-be21-4be718b08225"
+  "d717e0a3-f14b-4593-be21-4be718b08225",
+  "7bd9de7c-9b54-437d-9e62-bec1e5c5f95c",
+  "54e46e0d-b766-4d16-b384-87b6d7bfc243",
+  "825e3f1e-ca56-41e4-9cf6-5bb1e9ff71b6",
+  "2a6097eb-c9e4-4051-b345-cfc1f61893a8",
+  "5d36b4f5-3b99-49ad-8325-c097210d7297",
+  "3c2d7311-9668-4165-b0bf-3e64c92bc406",
+  "e6f9b499-ae3b-4be6-8bbb-2d7e9e89016d"
  ],
  "hide": [
   "8f961d2b-f7d9-4ab6-bc96-69db0f02535f",
@@ -460,40 +467,40 @@
  "themes": [
   {
    "key": "HYBRID",
-   "pct": 45,
-   "count": 205,
-   "of": 459,
+   "pct": 41,
+   "count": 285,
+   "of": 700,
    "base": "all"
   },
   {
    "key": "STYLE",
-   "pct": 28,
-   "count": 129,
-   "of": 459,
+   "pct": 33,
+   "count": 232,
+   "of": 700,
    "base": "all"
   },
   {
    "key": "BOUNCE",
-   "pct": 28,
-   "count": 128,
-   "of": 459,
+   "pct": 26,
+   "count": 185,
+   "of": 700,
    "base": "all"
   },
   {
    "key": "FIT",
-   "pct": 18,
-   "count": 83,
-   "of": 459,
+   "pct": 19,
+   "count": 132,
+   "of": 700,
    "base": "all"
   },
   {
    "key": "GRIP",
-   "pct": 9,
-   "count": 19,
-   "of": 205,
+   "pct": 8,
+   "count": 22,
+   "of": 285,
    "base": "HYBRID"
   }
  ],
- "themes_base": 459,
- "themes_at": "2026-11-24"
+ "themes_base": 700,
+ "themes_at": "2026-12-06"
 }
