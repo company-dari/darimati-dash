@@ -9,6 +9,10 @@ on:
         description: 미리보기 테마 번호(비우면 라이브)
         required: false
         default: ''
+      only:
+        description: 이 나라만 빠르게(예 JP DE) — 비우면 29개국 전부
+        required: false
+        default: ''
 permissions:
   contents: read
   issues: write
@@ -23,8 +27,9 @@ jobs:
       - run: node tools/overseas-guard.mjs
         env:
           PV: ${{ inputs.preview_theme_id }}
+          ONLY: ${{ inputs.only }}
       - name: 새 문제만 알리기
-        if: always() && !inputs.preview_theme_id
+        if: always() && !inputs.preview_theme_id && !inputs.only
         env:
           GH_TOKEN: ${{ github.token }}
           HOOK: ${{ secrets.SLACK_WEBHOOK }}

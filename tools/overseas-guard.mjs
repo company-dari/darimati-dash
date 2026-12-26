@@ -35,7 +35,9 @@ async function look([cc,lang,sym],path,w,again){
         if(/[가-힣]/.test(t)&&!e.closest('.jdgm-widget,[class*="jm-"],[class*="jdgm"],.dmc-rv,.dm-rv,#dmc-review'))ko.push(t.slice(0,40));
         if(/₩\s?\d/.test(t)&&!/KRW|Hanjin|₩100,000/i.test(t)&&!/KRW|charged|決済|請求|berechnet|abgerechnet/i.test(e.closest('small,p,div')?.innerText||t))won.push(t.slice(0,40));
       }
-      return{cc:Shopify.country,th:Shopify.theme.id,ko:[...new Set(ko)],won:[...new Set(won)],text:(document.querySelector('main')||document.body).innerText,over:document.documentElement.scrollWidth-innerWidth};
+      return{cc:Shopify.country,th:Shopify.theme.id,ko:[...new Set(ko)],won:[...new Set(won)],text:(document.querySelector('main')||document.body).innerText,over:document.documentElement.scrollWidth-innerWidth,
+        // 12/27 넘치면 어느 칸인지도 적는다(가로 스크롤 상자 안에 든 것은 제외)
+        wide:document.documentElement.scrollWidth-innerWidth>1?[...document.querySelectorAll('body *')].filter(e=>{const q=e.getBoundingClientRect();if(q.width<1||q.right<=innerWidth+1)return false;for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement)if(getComputedStyle(a).overflowX!=='visible')return false;return true}).slice(-4).map(e=>`${e.tagName}.${String(e.className).slice(0,40)}[${Math.round(e.getBoundingClientRect().right)}] ${(e.innerText||'').trim().slice(0,30)}`):[]};
     });
     if(r.status()!==200||s.cc!==cc){failed.push(name);console.log('⚠️ 못 봄',name,r.status(),s.cc);return}
     const k=`${cc}|${path||'home'}|`;
@@ -44,14 +46,16 @@ async function look([cc,lang,sym],path,w,again){
       if(s.won.length)add(k+'won',`${name}: 원화로만 보이는 가격 — ${s.won.slice(0,3).join(' / ')}`);
     }
     if(!s.text.includes(sym))add(k+'sym',`${name}: ${sym} 가격이 하나도 안 보임`);
-    if(s.over>1)add(k+'over',`${name}: 화면이 가로로 ${s.over}px 넘침`);
+    if(s.over>1)add(k+'over',`${name}: 화면이 가로로 ${s.over}px 넘침 — ${s.wide.join(' | ')}`);
     if(/Liquid (syntax )?error|Translation missing/i.test(s.text))add(k+'err',`${name}: 코드 오류 글자가 보임`);
     if(!path&&cc==='US')await g.screenshot({path:`out/home-us-${w}.png`,fullPage:true});
     console.log('·',name,'테마',s.th);
   }catch(e){failed.push(name);console.log('⚠️ 못 봄',name,String(e).slice(0,120))}finally{await c.close()}
 }
 // 미국·일본·독일·한국 = 5화면(+미국 홈 PC), 나머지 = 홈·VT·BR 그레이 3화면
-const jobs=[];for(const c of C)for(const p of ['US','JP','DE','KR'].includes(c[0])?P:P.slice(0,3))jobs.push([c,p,390]);jobs.push([C[0],'',1440]);
+// 12/27 ONLY="JP DE" 면 그 나라만(빠른 확인용)
+const ONLY=(process.env.ONLY||'').split(/[ ,]+/).filter(Boolean);
+const jobs=[];for(const c of C.filter(c=>!ONLY.length||ONLY.includes(c[0])))for(const p of ['US','JP','DE','KR'].includes(c[0])?P:P.slice(0,3))jobs.push([c,p,390]);if(!ONLY.length||ONLY.includes('US'))jobs.push([C[0],'',1440]);
 const total=jobs.length,t0=Date.now();
 // 한꺼번에 많이 열면 막힌다(12/23 4개씩 열자 99개 중 27개 못 봄) → 2개씩, 사이에 쉬기
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
